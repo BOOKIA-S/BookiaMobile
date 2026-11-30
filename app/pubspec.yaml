@@ -3,7 +3,7 @@ description: "BOOKIA Mobile: find, compare and reserve books in Huauchinango boo
 publish_to: 'none'
 
 # SemVer (docs/CONSTITUTION.md 6.5). Jaime bumps it on each weekly release.
-version: 0.1.0+1
+version: 1.0.0+4
 
 environment:
   sdk: ^3.13.7
