@@ -5,7 +5,7 @@ import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// ViewModel (PAT-02) of screens 16 and 17: loads the panel and applies the
-/// confirm, reject and offer edit actions. They throw a Failure when the API
+/// confirm, reject, deliver and offer edit actions. They throw a Failure when the API
 /// refuses; the panel keeps its last data.
 class StorePanelController extends AsyncNotifier<StorePanel> {
   @override
@@ -16,6 +16,9 @@ class StorePanelController extends AsyncNotifier<StorePanel> {
 
   Future<void> reject(String reservationId) =>
       _apply(ref.read(staffRepositoryProvider).reject(reservationId));
+
+  Future<void> deliver(String reservationId) =>
+      _apply(ref.read(staffRepositoryProvider).deliver(reservationId));
 
   Future<void> updateOffer(
     StoreOffer offer, {

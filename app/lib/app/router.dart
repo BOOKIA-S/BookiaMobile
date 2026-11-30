@@ -18,6 +18,7 @@ import 'package:bookia_mobile/features/search/presentation/pages/search_results_
 import 'package:bookia_mobile/features/search/presentation/search_query.dart';
 import 'package:bookia_mobile/features/splash/presentation/pages/splash_page.dart';
 import 'package:bookia_mobile/features/staff/presentation/pages/edit_offer_page.dart';
+import 'package:bookia_mobile/features/staff/presentation/pages/pickup_scan_page.dart';
 import 'package:bookia_mobile/features/staff/presentation/pages/staff_panel_page.dart';
 import 'package:bookia_mobile/features/stores/presentation/pages/store_detail_page.dart';
 import 'package:bookia_mobile/features/stores/presentation/pages/stores_list_page.dart';
@@ -45,6 +46,9 @@ abstract final class AppRoutes {
   static String staffOffer(String offerId) => '/staff/offers/$offerId';
 
   static const staffOfferPattern = '/staff/offers/:id';
+
+  /// Scanner of the pickup QR, opened from the panel.
+  static const staffPickup = '/staff/pickup';
 
   /// True for the panel and every screen below it.
   static bool isStaffPath(String path) =>
@@ -150,6 +154,10 @@ GoRouter createRouter({
     ),
     GoRoute(path: AppRoutes.auth, builder: (_, _) => const AuthPage()),
     GoRoute(path: AppRoutes.staff, builder: (_, _) => const StaffPanelPage()),
+    GoRoute(
+      path: AppRoutes.staffPickup,
+      builder: (_, _) => const PickupScanPage(),
+    ),
     GoRoute(
       path: AppRoutes.staffOfferPattern,
       builder: (_, state) =>

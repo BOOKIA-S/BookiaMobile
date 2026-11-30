@@ -40,6 +40,10 @@ class StaffRepositoryImpl implements StaffRepository {
       _change(reservationId, 'cancelada');
 
   @override
+  Future<Reservation> deliver(String reservationId) =>
+      _change(reservationId, 'entregada');
+
+  @override
   Future<StoreOffer> updateOffer(
     StoreOffer offer, {
     required double price,

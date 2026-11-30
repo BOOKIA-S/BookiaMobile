@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation.dart';
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation_status.dart';
+import 'package:bookia_mobile/features/staff/domain/entities/pickup_lookup.dart';
 import 'package:bookia_mobile/features/staff/domain/entities/staff_profile.dart';
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 
@@ -62,6 +63,18 @@ class StorePanel {
       if (held && r.offerId == offerId) total += r.quantity;
     }
     return total;
+  }
+
+  /// Looks the reservation of a scanned QR up. The QR carries the full
+  /// reservation `_id`; only pending or confirmed ones can be handed over.
+  PickupLookup lookupPickup(String scanned) {
+    final id = scanned.trim();
+    for (final r in reservations) {
+      if (r.id != id) continue;
+      final open = r.status is Pending || r.status is Confirmed;
+      return open ? PickupReady(r) : PickupUnavailable(r);
+    }
+    return const PickupNotFound();
   }
 
   /// The offer of the catalog with [id], or null when it is not there.

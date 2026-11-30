@@ -17,6 +17,9 @@ abstract interface class StaffRepository {
   /// `PATCH /reservations/:id/status` to `cancelada` (copies return to stock).
   Future<Reservation> reject(String reservationId);
 
+  /// `PATCH /reservations/:id/status` to `entregada` (the copies are sold).
+  Future<Reservation> deliver(String reservationId);
+
   /// `PUT /offers/:id` with the new [price] and [stock]. Returns [offer]
   /// with what the API saved.
   Future<StoreOffer> updateOffer(

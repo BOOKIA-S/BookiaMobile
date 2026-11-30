@@ -115,6 +115,12 @@ class _PanelBody extends ConsumerWidget {
         Text('Hola, ${panel.profile.name}'),
         const SizedBox(height: AppSpacing.lg),
         PanelIndicators(panel: panel, now: DateTime.now()),
+        const SizedBox(height: AppSpacing.lg),
+        OutlinedButton.icon(
+          onPressed: () => context.push(AppRoutes.staffPickup),
+          icon: const Icon(Icons.qr_code_scanner),
+          label: const Text('Escanear QR de entrega'),
+        ),
         const SizedBox(height: AppSpacing.xl),
         Text('Por confirmar (${pending.length})', style: text.titleMedium),
         const SizedBox(height: AppSpacing.sm),
