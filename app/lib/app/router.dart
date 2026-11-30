@@ -17,6 +17,7 @@ import 'package:bookia_mobile/features/scanner/presentation/pages/scanner_page.d
 import 'package:bookia_mobile/features/search/presentation/pages/search_results_page.dart';
 import 'package:bookia_mobile/features/search/presentation/search_query.dart';
 import 'package:bookia_mobile/features/splash/presentation/pages/splash_page.dart';
+import 'package:bookia_mobile/features/staff/presentation/pages/edit_offer_page.dart';
 import 'package:bookia_mobile/features/staff/presentation/pages/staff_panel_page.dart';
 import 'package:bookia_mobile/features/stores/presentation/pages/store_detail_page.dart';
 import 'package:bookia_mobile/features/stores/presentation/pages/stores_list_page.dart';
@@ -39,6 +40,15 @@ abstract final class AppRoutes {
   static const profilePrivacy = '/profile/privacy';
   static const auth = '/auth';
   static const staff = '/staff';
+
+  /// Screen 17 for [offerId] of the store of the signed-in staff.
+  static String staffOffer(String offerId) => '/staff/offers/$offerId';
+
+  static const staffOfferPattern = '/staff/offers/:id';
+
+  /// True for the panel and every screen below it.
+  static bool isStaffPath(String path) =>
+      path == staff || path.startsWith('$staff/');
   static const stores = '/stores';
   static const storeDetail = '/stores/:id';
 
@@ -123,7 +133,7 @@ GoRouter createRouter({
   redirect: session == null
       ? null
       : (_, state) {
-          if (state.uri.path == AppRoutes.staff) {
+          if (AppRoutes.isStaffPath(state.uri.path)) {
             final current = session();
             if (current is! SignedInSession) return AppRoutes.signIn();
             return AppRoutes.isStaffRole(current.role) ? null : AppRoutes.home;
@@ -140,6 +150,11 @@ GoRouter createRouter({
     ),
     GoRoute(path: AppRoutes.auth, builder: (_, _) => const AuthPage()),
     GoRoute(path: AppRoutes.staff, builder: (_, _) => const StaffPanelPage()),
+    GoRoute(
+      path: AppRoutes.staffOfferPattern,
+      builder: (_, state) =>
+          EditOfferPage(offerId: state.pathParameters['id']!),
+    ),
     GoRoute(path: AppRoutes.stores, builder: (_, _) => const StoresListPage()),
     GoRoute(path: AppRoutes.scan, builder: (_, _) => const ScannerPage()),
     GoRoute(

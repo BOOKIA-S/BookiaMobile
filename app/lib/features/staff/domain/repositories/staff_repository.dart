@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation.dart';
 import 'package:bookia_mobile/features/staff/domain/entities/staff_profile.dart';
+import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 
 /// Repository (PAT-01). Every method throws a `Failure` on error.
 abstract interface class StaffRepository {
@@ -15,4 +16,12 @@ abstract interface class StaffRepository {
 
   /// `PATCH /reservations/:id/status` to `cancelada` (copies return to stock).
   Future<Reservation> reject(String reservationId);
+
+  /// `PUT /offers/:id` with the new [price] and [stock]. Returns [offer]
+  /// with what the API saved.
+  Future<StoreOffer> updateOffer(
+    StoreOffer offer, {
+    required double price,
+    required int stock,
+  });
 }

@@ -54,6 +54,35 @@ class StorePanel {
     return total;
   }
 
+  /// Copies of [offerId] held by reservations still pending or confirmed.
+  int reservedCopies(String offerId) {
+    var total = 0;
+    for (final r in reservations) {
+      final held = r.status is Pending || r.status is Confirmed;
+      if (held && r.offerId == offerId) total += r.quantity;
+    }
+    return total;
+  }
+
+  /// The offer of the catalog with [id], or null when it is not there.
+  StoreOffer? offerById(String id) {
+    for (final o in offers ?? const <StoreOffer>[]) {
+      if (o.id == id) return o;
+    }
+    return null;
+  }
+
+  /// Same panel with [updated] in place of the offer of the same id.
+  StorePanel withOffer(StoreOffer updated) => StorePanel(
+    profile: profile,
+    store: store,
+    reservations: reservations,
+    offers: [
+      for (final o in offers ?? const <StoreOffer>[])
+        o.id == updated.id ? updated : o,
+    ],
+  );
+
   /// Same panel with [updated] in place of the reservation of the same id.
   /// What the answer of the API does not carry (book, store, dates) is kept.
   StorePanel withReservation(Reservation updated) => StorePanel(

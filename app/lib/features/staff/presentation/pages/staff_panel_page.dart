@@ -4,6 +4,7 @@ import 'package:bookia_mobile/core/error/failure.dart';
 import 'package:bookia_mobile/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:bookia_mobile/features/staff/domain/entities/store_panel.dart';
 import 'package:bookia_mobile/features/staff/presentation/controllers/store_panel_controller.dart';
+import 'package:bookia_mobile/features/staff/presentation/widgets/catalog_section.dart';
 import 'package:bookia_mobile/features/staff/presentation/widgets/panel_indicators.dart';
 import 'package:bookia_mobile/features/staff/presentation/widgets/pending_reservation_tile.dart';
 import 'package:flutter/material.dart';
@@ -132,6 +133,10 @@ class _PanelBody extends ConsumerWidget {
                 }
               },
             ),
+        if (panel.offers case final offers?) ...[
+          const SizedBox(height: AppSpacing.xl),
+          CatalogSection(offers: offers),
+        ],
       ],
     );
   }

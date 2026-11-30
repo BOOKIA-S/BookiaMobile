@@ -3,10 +3,13 @@ import 'package:bookia_mobile/features/reservations/data/dto/reservation_dto.dar
 import 'package:bookia_mobile/features/reservations/data/mappers/reservation_mapper.dart';
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation.dart';
 import 'package:bookia_mobile/features/staff/data/datasources/staff_remote_data_source.dart';
+import 'package:bookia_mobile/features/staff/data/dto/offer_change_dto.dart';
 import 'package:bookia_mobile/features/staff/data/dto/staff_profile_dto.dart';
+import 'package:bookia_mobile/features/staff/data/mappers/offer_change_mapper.dart';
 import 'package:bookia_mobile/features/staff/data/mappers/staff_profile_mapper.dart';
 import 'package:bookia_mobile/features/staff/domain/entities/staff_profile.dart';
 import 'package:bookia_mobile/features/staff/domain/repositories/staff_repository.dart';
+import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 
 /// Repository (PAT-01): turns API payloads into domain entities and keeps the
 /// user-facing messages in Spanish.
@@ -36,18 +39,35 @@ class StaffRepositoryImpl implements StaffRepository {
   Future<Reservation> reject(String reservationId) =>
       _change(reservationId, 'cancelada');
 
+  @override
+  Future<StoreOffer> updateOffer(
+    StoreOffer offer, {
+    required double price,
+    required int stock,
+  }) => _parse(translate: _translateOffer, () async {
+    final json = await _remote.updateOffer(
+      offer.id,
+      price: price,
+      stock: stock,
+    );
+    return OfferChangeDto.fromJson(json).applyTo(offer);
+  });
+
   Future<Reservation> _change(String id, String status) => _parse(
     () async =>
         ReservationDto.fromJson(await _remote.setStatus(id, status)).toEntity(),
   );
 
   /// Any error leaves data/ as a Failure (ARQ-05); the API messages are in
-  /// English, so the desk errors are translated here.
-  static Future<T> _parse<T>(Future<T> Function() request) async {
+  /// English, so the errors are translated here.
+  static Future<T> _parse<T>(
+    Future<T> Function() request, {
+    Failure Function(Failure) translate = _translate,
+  }) async {
     try {
       return await request();
     } on Failure catch (failure) {
-      throw _translate(failure);
+      throw translate(failure);
     } on FormatException {
       throw const ServerFailure();
     } on TypeError {
@@ -64,6 +84,22 @@ class StaffRepositoryImpl implements StaffRepository {
     ),
     ValidationFailure() => const ValidationFailure(
       'No pudimos cambiar la reserva. Intenta de nuevo.',
+    ),
+    _ => failure,
+  };
+
+  static Failure _translateOffer(Failure failure) => switch (failure) {
+    NotFoundFailure() => const NotFoundFailure(
+      'Esta oferta ya no está disponible.',
+    ),
+    ForbiddenFailure() => const ForbiddenFailure(
+      'Solo puedes editar las ofertas de tu tienda.',
+    ),
+    ValidationFailure() => const ValidationFailure(
+      'Revisa el precio y las existencias.',
+    ),
+    ConflictFailure() => const ConflictFailure(
+      'No pudimos guardar la oferta. Intenta de nuevo.',
     ),
     _ => failure,
   };
