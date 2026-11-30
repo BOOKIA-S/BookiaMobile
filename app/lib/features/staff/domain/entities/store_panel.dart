@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation.dart';
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation_status.dart';
+import 'package:bookia_mobile/features/staff/domain/entities/pickup_lookup.dart';
 import 'package:bookia_mobile/features/staff/domain/entities/staff_profile.dart';
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 
@@ -53,6 +54,47 @@ class StorePanel {
     }
     return total;
   }
+
+  /// Copies of [offerId] held by reservations still pending or confirmed.
+  int reservedCopies(String offerId) {
+    var total = 0;
+    for (final r in reservations) {
+      final held = r.status is Pending || r.status is Confirmed;
+      if (held && r.offerId == offerId) total += r.quantity;
+    }
+    return total;
+  }
+
+  /// Looks the reservation of a scanned QR up. The QR carries the full
+  /// reservation `_id`; only pending or confirmed ones can be handed over.
+  PickupLookup lookupPickup(String scanned) {
+    final id = scanned.trim();
+    for (final r in reservations) {
+      if (r.id != id) continue;
+      final open = r.status is Pending || r.status is Confirmed;
+      return open ? PickupReady(r) : PickupUnavailable(r);
+    }
+    return const PickupNotFound();
+  }
+
+  /// The offer of the catalog with [id], or null when it is not there.
+  StoreOffer? offerById(String id) {
+    for (final o in offers ?? const <StoreOffer>[]) {
+      if (o.id == id) return o;
+    }
+    return null;
+  }
+
+  /// Same panel with [updated] in place of the offer of the same id.
+  StorePanel withOffer(StoreOffer updated) => StorePanel(
+    profile: profile,
+    store: store,
+    reservations: reservations,
+    offers: [
+      for (final o in offers ?? const <StoreOffer>[])
+        o.id == updated.id ? updated : o,
+    ],
+  );
 
   /// Same panel with [updated] in place of the reservation of the same id.
   /// What the answer of the API does not carry (book, store, dates) is kept.

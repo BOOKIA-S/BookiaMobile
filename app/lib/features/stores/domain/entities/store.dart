@@ -47,6 +47,18 @@ class StoreOffer {
 
   /// Amber badge: in stock but 2 copies or fewer.
   bool get isLowStock => isAvailable && stock <= 2;
+
+  /// Same offer with a new price, stock or availability.
+  StoreOffer copyWith({double? price, int? stock, bool? isAvailable}) =>
+      StoreOffer(
+        id: id,
+        bookId: bookId,
+        title: title,
+        author: author,
+        price: price ?? this.price,
+        stock: stock ?? this.stock,
+        isAvailable: isAvailable ?? this.isAvailable,
+      );
 }
 
 /// Result of `GET /stores/:id`: the store and its catalog.
