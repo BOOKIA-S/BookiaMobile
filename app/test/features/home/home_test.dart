@@ -50,8 +50,9 @@ void main() {
     await pumpHome(tester, repo);
     expect(
       find.descendant(
-        of: find.byType(GenreChips),
-        matching: find.byType(CircularProgressIndicator),
+        // Below the carousel placeholder, so it may be built off screen.
+        of: find.byType(GenreChips, skipOffstage: false),
+        matching: find.byType(CircularProgressIndicator, skipOffstage: false),
       ),
       findsOneWidget,
     );
