@@ -1,4 +1,5 @@
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/widgets/contact_tile.dart';
 import 'package:flutter/material.dart';
 
 /// Account actions at the bottom of screen 15.
@@ -47,6 +48,8 @@ class ProfileAccountSection extends StatelessWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: onPrivacy,
               ),
+              const Divider(height: 1),
+              const ContactTile(),
               if (staff) ...[
                 const Divider(height: 1),
                 ListTile(

@@ -1,4 +1,6 @@
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/config/contact.dart';
+import 'package:bookia_mobile/core/widgets/contact_tile.dart';
 import 'package:flutter/material.dart';
 
 /// Screen 15 → Aviso de privacidad (SEG-05).
@@ -87,16 +89,17 @@ class PrivacyNoticePage extends StatelessWidget {
           const _Section(
             title: 'Responsable y contacto',
             body:
-                'BOOKIA es un proyecto académico. Aún no se ha confirmado un '
-                'responsable legal, un domicilio, un correo de privacidad ni '
-                'un plazo de conservación. No se inventan aquí. El equipo debe '
-                'definirlos y aprobar el texto definitivo antes de declarar '
-                'cumplido SEG-05.',
+                'BOOKIA es un proyecto académico. Para dudas sobre tus datos '
+                'escribe a ${BookiaContact.email}. Aún no se ha confirmado un '
+                'responsable legal, un domicilio ni un plazo de conservación. '
+                'No se inventan aquí. El equipo debe definirlos y aprobar el '
+                'texto definitivo antes de declarar cumplido SEG-05.',
           ),
+          const Card(child: ContactTile()),
           const SizedBox(height: AppSpacing.lg),
           Text(
             'Estado: borrador. Dependencias pendientes: decisión SEG-04, '
-            'aprobación del texto y datos de contacto del responsable.',
+            'aprobación del texto y datos del responsable.',
             style: text.bodySmall,
           ),
         ],

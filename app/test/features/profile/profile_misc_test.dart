@@ -24,12 +24,15 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const MaterialApp(home: PrivacyNoticePage()));
+    await tester.pumpWidget(
+      const ProviderScope(child: MaterialApp(home: PrivacyNoticePage())),
+    );
     expect(find.text('Aviso de privacidad'), findsOneWidget);
     expect(find.textContaining('SEG-04'), findsWidgets);
     expect(find.textContaining('Borrador técnico'), findsOneWidget);
     expect(find.textContaining('No se inventan aquí'), findsOneWidget);
     expect(find.textContaining('responsable legal'), findsOneWidget);
+    expect(find.textContaining('contacto.bookia@gmail.com'), findsWidgets);
   });
 
   testWidgets('favorites show the real fields and the empty state', (
