@@ -12,5 +12,7 @@ extension BookSummaryMapper on BookSummaryDto {
     totalStock: totalStock,
     storeCount: availableOffers,
     storeIds: availableStoreIds,
+    genre: genre == null || genre!.trim().isEmpty ? null : genre,
+    coverUrl: coverUrl,
   );
 }

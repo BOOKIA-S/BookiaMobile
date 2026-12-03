@@ -11,6 +11,10 @@ extension StoreOfferMapper on StoreOfferDto {
     price: price,
     stock: stock,
     isAvailable: isAvailable,
+    featuredNote: switch (featuredNote?.trim()) {
+      final note? when note.isNotEmpty => note,
+      _ => null,
+    },
   );
 }
 
