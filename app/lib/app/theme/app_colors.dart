@@ -18,8 +18,10 @@ abstract final class AppColors {
 
   // Text
   static const textPrimary = Color(0xFF2B2118);
-  static const textSecondary = Color(0xFF78716C);
-  static const textMuted = Color(0xFFA8A29E);
+  // Both pass WCAG AA (4.5:1) on every light surface of the app; the old
+  // #78716C and #A8A29E did not on sand and in hints (see the contrast test).
+  static const textSecondary = Color(0xFF6B625B);
+  static const textMuted = Color(0xFF6F665F);
 
   // Availability badges: available, low stock, sold out
   static const success = Color(0xFF3D6139);

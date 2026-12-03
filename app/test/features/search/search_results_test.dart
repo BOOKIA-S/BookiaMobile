@@ -78,8 +78,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 libros encontrados'), findsOneWidget);
     expect(find.text(r'desde $75.00'), findsNWidgets(2));
-    expect(find.text('En 2 librerías · 5 piezas'), findsOneWidget);
-    expect(find.text('Últimas 2 · 2 librerías'), findsOneWidget);
+    expect(find.text('5 ejemplares en 2 librerías'), findsOneWidget);
+    expect(find.text('Últimos 2 · 2 librerías'), findsOneWidget);
   });
 
   testWidgets('empty results invite to scan the ISBN', (tester) async {

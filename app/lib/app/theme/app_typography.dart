@@ -28,11 +28,12 @@ abstract final class AppTypography {
       titleMedium: body(17, FontWeight.w600, AppColors.textPrimary),
       titleSmall: body(15, FontWeight.w600, AppColors.textPrimary),
       bodyLarge: body(16, FontWeight.w400, AppColors.textPrimary),
-      bodyMedium: body(14, FontWeight.w400, AppColors.textSecondary),
-      bodySmall: body(12, FontWeight.w400, AppColors.textSecondary),
+      // One step bigger than Material, like the web's 16-18 px body text.
+      bodyMedium: body(15, FontWeight.w400, AppColors.textSecondary),
+      bodySmall: body(13, FontWeight.w400, AppColors.textSecondary),
       labelLarge: body(15, FontWeight.w600, AppColors.primary),
       labelMedium: body(13, FontWeight.w500, AppColors.textPrimary),
-      labelSmall: body(11, FontWeight.w600, AppColors.primary),
+      labelSmall: body(12, FontWeight.w600, AppColors.primary),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/app/theme/app_colors.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/utils/copies.dart';
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -59,7 +60,7 @@ class StockBadge extends StatelessWidget {
         ? ('Agotado', AppColors.textSecondary, AppColors.sand)
         : offer.isLowStock
         ? (
-            'Últimas ${offer.stock}',
+            lastCopiesLabel(offer.stock),
             AppColors.warning,
             AppColors.warningContainer,
           )
