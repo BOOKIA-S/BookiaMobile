@@ -136,6 +136,13 @@ void main() {
       expect(theme.appBarTheme.titleTextStyle!.fontFamily, AppFonts.serif);
     });
 
+    test('tabs and tonal buttons stay readable on the brand colors', () {
+      expect(theme.tabBarTheme.labelColor, AppColors.gold);
+      expect(theme.tabBarTheme.unselectedLabelColor, AppColors.sand);
+      expect(theme.colorScheme.secondaryContainer, AppColors.kraft);
+      expect(theme.colorScheme.onSecondaryContainer, AppColors.brown);
+    });
+
     test('keeps the small printed radii and hairline rules', () {
       expect(AppRadius.md, 6);
       expect(theme.dividerTheme.color, AppColors.rule);
