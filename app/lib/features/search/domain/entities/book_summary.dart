@@ -11,6 +11,8 @@ class BookSummary {
     required this.totalStock,
     required this.storeCount,
     this.storeIds = const [],
+    this.genre,
+    this.coverUrl,
   });
 
   final String id;
@@ -27,6 +29,11 @@ class BookSummary {
 
   /// Ids of those stores, for the distance order (PAT-09).
   final List<String> storeIds;
+
+  final String? genre;
+
+  /// `cover_url` saved in the API, or null.
+  final String? coverUrl;
 
   /// Green when in stock, amber when 2 or fewer copies, grey when sold out.
   Availability get availability => totalStock <= 0

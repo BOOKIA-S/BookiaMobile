@@ -8,6 +8,7 @@ class Book {
     this.publisher,
     this.edition,
     this.isbn,
+    this.coverUrl,
     this.offers = const [],
   });
 
@@ -18,6 +19,9 @@ class Book {
   final String? publisher;
   final String? edition;
   final String? isbn;
+
+  /// `cover_url` saved in the API (Open Library or another https image).
+  final String? coverUrl;
   final List<BookOffer> offers;
 
   /// Stores with copies first, each group from the cheapest to the most

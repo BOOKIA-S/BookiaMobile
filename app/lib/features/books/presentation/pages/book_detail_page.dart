@@ -1,8 +1,10 @@
 import 'package:bookia_mobile/app/router.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/covers/stored_cover.dart';
 import 'package:bookia_mobile/core/error/failure.dart';
 import 'package:bookia_mobile/core/session/session_providers.dart';
 import 'package:bookia_mobile/core/session/session_status.dart';
+import 'package:bookia_mobile/core/widgets/book_cover.dart';
 import 'package:bookia_mobile/features/books/domain/entities/book.dart';
 import 'package:bookia_mobile/features/books/presentation/controllers/book_detail_controller.dart';
 import 'package:bookia_mobile/features/books/presentation/widgets/book_actions.dart';
@@ -94,12 +96,34 @@ class _BookDetail extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        Text(book.title, style: text.headlineSmall),
-        Text(book.author, style: text.titleMedium),
-        const SizedBox(height: AppSpacing.sm),
-        if (details.isNotEmpty)
-          Text(details.join(' · '), style: text.bodySmall),
-        if (book.isbn != null) Text('ISBN ${book.isbn}', style: text.bodySmall),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BookCover(
+              title: book.title,
+              author: book.author,
+              genre: book.genre,
+              coverUrl: book.coverUrl,
+              width: 112,
+              size: CoverSize.large,
+            ),
+            const SizedBox(width: AppSpacing.lg),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(book.title, style: text.headlineSmall),
+                  Text(book.author, style: text.titleMedium),
+                  const SizedBox(height: AppSpacing.sm),
+                  if (details.isNotEmpty)
+                    Text(details.join(' · '), style: text.bodySmall),
+                  if (book.isbn != null)
+                    Text('ISBN ${book.isbn}', style: text.bodySmall),
+                ],
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.xl),
         Text('Dónde comprarlo', style: text.titleMedium),
         Text(

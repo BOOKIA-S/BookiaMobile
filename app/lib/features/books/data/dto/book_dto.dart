@@ -9,6 +9,7 @@ class BookDto {
     this.publisher,
     this.edition,
     this.isbn,
+    this.coverUrl,
   });
 
   /// Factory (PAT-05).
@@ -22,6 +23,7 @@ class BookDto {
       publisher: json['publisher'] as String?,
       edition: json['edition'] as String?,
       isbn: json['isbn'] as String?,
+      coverUrl: json['cover_url'] as String?,
       offers: offers is List
           ? offers
                 .whereType<Map<String, dynamic>>()
@@ -38,6 +40,7 @@ class BookDto {
   final String? publisher;
   final String? edition;
   final String? isbn;
+  final String? coverUrl;
   final List<OfferDto> offers;
 }
 

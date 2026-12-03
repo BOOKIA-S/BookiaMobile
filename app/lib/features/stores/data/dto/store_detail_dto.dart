@@ -8,6 +8,7 @@ class StoreOfferDto {
     required this.price,
     required this.stock,
     required this.isAvailable,
+    this.featuredNote,
   });
 
   /// Factory (PAT-05).
@@ -24,6 +25,7 @@ class StoreOfferDto {
       price: (json['price'] as num?)?.toDouble() ?? 0,
       stock: (json['stock'] as num?)?.toInt() ?? 0,
       isAvailable: json['is_available'] == true,
+      featuredNote: json['featured_note'] as String?,
     );
   }
 
@@ -34,6 +36,7 @@ class StoreOfferDto {
   final double price;
   final int stock;
   final bool isAvailable;
+  final String? featuredNote;
 }
 
 /// Body of `GET /stores/:id`: the store fields plus its `offers`.

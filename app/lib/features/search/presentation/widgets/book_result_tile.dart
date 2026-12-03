@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/app/theme/app_colors.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/widgets/book_cover.dart';
 import 'package:bookia_mobile/features/search/domain/entities/book_summary.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -25,24 +26,42 @@ class BookResultTile extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(book.title, style: text.titleMedium),
-              Text('${book.author} · ${book.publisher}', style: text.bodySmall),
-              const SizedBox(height: AppSpacing.sm),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      price == null
-                          ? 'Sin precio'
-                          : 'desde ${_mxn.format(price)}',
-                      style: text.titleSmall,
+              BookCover(
+                title: book.title,
+                author: book.author,
+                genre: book.genre,
+                coverUrl: book.coverUrl,
+                width: 56,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(book.title, style: text.titleMedium),
+                    Text(
+                      '${book.author} · ${book.publisher}',
+                      style: text.bodySmall,
                     ),
-                  ),
-                  AvailabilityBadge(book: book),
-                ],
+                    const SizedBox(height: AppSpacing.sm),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            price == null
+                                ? 'Sin precio'
+                                : 'desde ${_mxn.format(price)}',
+                            style: text.titleSmall,
+                          ),
+                        ),
+                        Flexible(child: AvailabilityBadge(book: book)),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
