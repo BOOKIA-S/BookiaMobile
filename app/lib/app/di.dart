@@ -16,3 +16,10 @@ final signOutProvider = Provider<Future<void> Function()>(
   (ref) =>
       () => ref.read(authControllerProvider.notifier).logout(),
 );
+
+/// Clears the session on this phone without calling the API, after the
+/// reader deleted the account (the server already removed its devices).
+final forgetSessionProvider = Provider<Future<void> Function()>(
+  (ref) =>
+      () => ref.read(authControllerProvider.notifier).forgetSession(),
+);

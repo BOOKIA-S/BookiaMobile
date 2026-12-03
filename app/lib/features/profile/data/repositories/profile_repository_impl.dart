@@ -31,6 +31,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
   );
 
   @override
+  Future<void> deleteAccount({required String password}) =>
+      _remote.deleteAccount(password);
+
+  @override
   Future<int> activeReservationCount() async {
     try {
       final json = await _remote.reservationsMine();

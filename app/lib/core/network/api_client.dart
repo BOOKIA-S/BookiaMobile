@@ -40,7 +40,8 @@ class ApiClient {
   Future<T> patch<T>(String path, {Object? body}) =>
       _send(() => _dio.patch<T>(path, data: body));
 
-  Future<T> delete<T>(String path) => _send(() => _dio.delete<T>(path));
+  Future<T> delete<T>(String path, {Object? body}) =>
+      _send(() => _dio.delete<T>(path, data: body));
 
   Future<T> _send<T>(Future<Response<T>> Function() call) async {
     try {
