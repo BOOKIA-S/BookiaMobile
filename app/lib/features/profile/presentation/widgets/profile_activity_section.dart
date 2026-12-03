@@ -58,13 +58,12 @@ class ProfileActivitySection extends ConsumerWidget {
                 onTap: () => context.push<void>(AppRoutes.profileFavorites),
               ),
               const Divider(height: 1),
-              const ListTile(
-                enabled: false,
-                leading: Icon(Icons.notifications_none),
-                title: Text('Alertas'),
-                subtitle: Text(
-                  'No disponible: la API de alertas aún no existe.',
-                ),
+              ListTile(
+                leading: const Icon(Icons.notifications_none),
+                title: const Text('Alertas'),
+                subtitle: const Text('Libros agotados que esperas'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push<void>(AppRoutes.profileAlerts),
               ),
             ],
           ),
