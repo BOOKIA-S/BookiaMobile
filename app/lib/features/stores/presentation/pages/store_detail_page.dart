@@ -2,6 +2,7 @@ import 'package:bookia_mobile/app/theme/app_spacing.dart';
 import 'package:bookia_mobile/core/error/failure.dart';
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 import 'package:bookia_mobile/features/stores/presentation/controllers/store_detail_controller.dart';
+import 'package:bookia_mobile/features/stores/presentation/widgets/open_status_line.dart';
 import 'package:bookia_mobile/features/stores/presentation/widgets/store_actions_bar.dart';
 import 'package:bookia_mobile/features/stores/presentation/widgets/store_offer_tile.dart';
 import 'package:flutter/material.dart';
@@ -48,6 +49,8 @@ class _StoreBody extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
         Text(store.name, style: text.headlineSmall),
+        const SizedBox(height: AppSpacing.xs),
+        OpenStatusLine(schedule: store.schedule),
         const SizedBox(height: AppSpacing.sm),
         _InfoRow(Icons.place_outlined, store.address),
         if (store.schedule != null)
