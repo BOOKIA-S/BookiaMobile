@@ -137,6 +137,10 @@ void main() {
       find.widgetWithText(TextFormField, 'Contraseña'),
       'password123',
     );
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Iniciar sesión'),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Iniciar sesión'));
     await tester.pumpAndSettle();
   }

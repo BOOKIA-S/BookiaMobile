@@ -1,6 +1,7 @@
 import 'package:bookia_mobile/app/router.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
 import 'package:bookia_mobile/core/widgets/book_cover.dart';
+import 'package:bookia_mobile/core/widgets/brand.dart';
 import 'package:bookia_mobile/features/books/presentation/widgets/offer_tile.dart';
 import 'package:bookia_mobile/features/home/domain/entities/showcase.dart';
 import 'package:bookia_mobile/features/search/domain/entities/book_summary.dart';
@@ -88,7 +89,7 @@ class _Row extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: text.titleMedium),
+        SectionTitle(title),
         Text(note, style: text.bodySmall),
         const SizedBox(height: AppSpacing.sm),
         SizedBox(

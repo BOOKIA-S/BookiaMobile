@@ -4,6 +4,7 @@ import 'package:bookia_mobile/core/error/failure.dart';
 import 'package:bookia_mobile/core/favorites/favorite_book.dart';
 import 'package:bookia_mobile/core/session/session_providers.dart';
 import 'package:bookia_mobile/core/session/session_status.dart';
+import 'package:bookia_mobile/core/widgets/empty_state.dart';
 import 'package:bookia_mobile/features/profile/presentation/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,13 +61,13 @@ class _FavoritesList extends ConsumerWidget {
             ? ListView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
-                  const _Message(
-                    text:
+                  EmptyState(
+                    icon: Icons.favorite,
+                    title: 'Tu estante está vacío',
+                    message:
                         'Aún no tienes libros favoritos. Guarda uno desde '
                         'la ficha de un libro.',
-                  ),
-                  Center(
-                    child: TextButton(
+                    action: OutlinedButton(
                       onPressed: () => context.go(AppRoutes.search),
                       child: const Text('Buscar libros'),
                     ),
@@ -116,16 +117,10 @@ class _Message extends StatelessWidget {
   final Widget? action;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, textAlign: TextAlign.center),
-          ?action,
-        ],
-      ),
-    ),
+  Widget build(BuildContext context) => EmptyState(
+    icon: Icons.cloud_off,
+    title: 'Algo salió mal',
+    message: text,
+    action: action,
   );
 }

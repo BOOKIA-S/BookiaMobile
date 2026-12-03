@@ -1,6 +1,7 @@
 import 'package:bookia_mobile/app/router.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
 import 'package:bookia_mobile/core/error/failure.dart';
+import 'package:bookia_mobile/core/widgets/empty_state.dart';
 import 'package:bookia_mobile/features/search/domain/entities/search_filters.dart';
 import 'package:bookia_mobile/features/search/presentation/controllers/search_results_controller.dart';
 import 'package:bookia_mobile/features/search/presentation/widgets/book_result_tile.dart';
@@ -139,16 +140,13 @@ class _Message extends StatelessWidget {
   final Widget? action;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, textAlign: TextAlign.center),
-          ?action,
-        ],
-      ),
-    ),
+  // Without an action it is the empty list; with one, a failed load.
+  Widget build(BuildContext context) => EmptyState(
+    icon: action == null ? Icons.search_off : Icons.cloud_off,
+    title: action == null
+        ? 'Ese libro aún no llega a Huauchinango'
+        : 'Algo salió mal',
+    message: text,
+    action: action,
   );
 }

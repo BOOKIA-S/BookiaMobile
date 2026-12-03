@@ -1,6 +1,7 @@
 import 'package:bookia_mobile/app/router.dart';
 import 'package:bookia_mobile/app/theme/app_colors.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/widgets/brand.dart';
 import 'package:bookia_mobile/features/home/presentation/controllers/showcase_controller.dart';
 import 'package:bookia_mobile/features/home/presentation/widgets/genre_chips.dart';
 import 'package:bookia_mobile/features/home/presentation/widgets/hero_carousel.dart';
@@ -32,7 +33,7 @@ class HomePage extends ConsumerWidget {
     final showcase = ref.watch(showcaseProvider);
     final data = showcase.value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Inicio')),
+      appBar: AppBar(title: const BookiaWordmark()),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
@@ -78,8 +79,7 @@ class HomePage extends ConsumerWidget {
           else if (data != null && data.slides.isNotEmpty)
             HeroCarousel(slides: data.slides),
           const SizedBox(height: AppSpacing.xl),
-          Text('Géneros', style: text.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
+          const SectionTitle('Géneros'),
           GenreChips(onSelected: (g) => _search(context, {'genre': g})),
           if (data != null && data.shelf.items.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.xl),
@@ -90,12 +90,10 @@ class HomePage extends ConsumerWidget {
             TopBooksRow(top: data.top),
           ],
           const SizedBox(height: AppSpacing.xl),
-          Text('Más buscados', style: text.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
+          const SectionTitle('Más buscados'),
           const MostSearchedCarousel(),
           const SizedBox(height: AppSpacing.xl),
-          Text('Librerías cerca de ti', style: text.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
+          const SectionTitle('Librerías cerca de ti'),
           const NearbyStoresSection(),
         ],
       ),

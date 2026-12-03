@@ -63,6 +63,13 @@ void main() {
         find.widgetWithText(TextFormField, 'Contraseña'),
         'password123',
       );
+      await tester.ensureVisible(
+        find.widgetWithText(
+          FilledButton,
+          register ? 'Crear cuenta' : 'Iniciar sesión',
+        ),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(
         find.widgetWithText(
           FilledButton,
@@ -103,6 +110,8 @@ void main() {
       'password123',
     );
     final submit = find.widgetWithText(FilledButton, 'Iniciar sesión');
+    await tester.ensureVisible(submit);
+    await tester.pumpAndSettle();
     await tester.tap(submit);
     await tester.tap(submit);
     expect(repository.calls, 1);

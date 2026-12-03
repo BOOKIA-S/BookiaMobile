@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BOOKIA palette (same as BookiaWeb). -->
+    <color name="bookia_paper">#FBF7F0</color>
+    <color name="bookia_leather">#B4692F</color>
+</resources>
