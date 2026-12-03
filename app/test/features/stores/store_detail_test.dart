@@ -76,7 +76,7 @@ void main() {
     expect(find.text('Catálogo (3)'), findsOneWidget);
     expect(find.text(r'$75.00'), findsNWidgets(3));
     expect(find.text('6 disponibles'), findsOneWidget);
-    expect(find.text('Últimas 2'), findsOneWidget);
+    expect(find.text('Últimos 2'), findsOneWidget);
     expect(find.text('Agotado'), findsOneWidget);
   });
 

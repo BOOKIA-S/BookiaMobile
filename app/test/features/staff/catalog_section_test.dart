@@ -99,7 +99,7 @@ void main() {
       expect(find.text('Catálogo (3)'), findsOneWidget);
       expect(find.text('Libro a'), findsOneWidget);
       expect(find.text('Autor a · \$75.00'), findsOneWidget);
-      expect(find.text('Últimas 2'), findsOneWidget);
+      expect(find.text('Últimos 2'), findsOneWidget);
       expect(find.text('Agotado'), findsOneWidget);
     });
 

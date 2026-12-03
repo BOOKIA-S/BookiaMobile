@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/app/theme/app_colors.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/utils/copies.dart';
 import 'package:bookia_mobile/core/widgets/book_cover.dart';
 import 'package:bookia_mobile/features/search/domain/entities/book_summary.dart';
 import 'package:flutter/material.dart';
@@ -78,15 +79,14 @@ class AvailabilityBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stores = book.storeCount == 1 ? 'librería' : 'librerías';
     final (label, fg, bg) = switch (book.availability) {
       Availability.available => (
-        'En ${book.storeCount} $stores · ${book.totalStock} piezas',
+        '${formatCopies(book.totalStock)} en ${formatStores(book.storeCount)}',
         AppColors.success,
         AppColors.successContainer,
       ),
       Availability.low => (
-        'Últimas ${book.totalStock} · ${book.storeCount} $stores',
+        '${lastCopiesLabel(book.totalStock)} · ${formatStores(book.storeCount)}',
         AppColors.warning,
         AppColors.warningContainer,
       ),
