@@ -15,6 +15,9 @@ abstract final class AppTheme {
       onPrimaryContainer: AppColors.brown,
       secondary: AppColors.gold,
       onSecondary: AppColors.espresso,
+      // Tonal buttons ("Ver código") on kraft, like the web's soft buttons.
+      secondaryContainer: AppColors.kraft,
+      onSecondaryContainer: AppColors.brown,
       surface: AppColors.surface,
       onSurface: AppColors.textPrimary,
       onSurfaceVariant: AppColors.textSecondary,
@@ -52,6 +55,13 @@ abstract final class AppTheme {
         centerTitle: false,
         systemOverlayStyle: SystemUiOverlayStyle.light,
         titleTextStyle: text.titleLarge?.copyWith(color: AppColors.background),
+      ),
+      // Tabs live in the espresso bar (Mis reservas): gold and paper text.
+      tabBarTheme: const TabBarThemeData(
+        labelColor: AppColors.gold,
+        unselectedLabelColor: AppColors.sand,
+        indicatorColor: AppColors.gold,
+        dividerColor: Colors.transparent,
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.background,
