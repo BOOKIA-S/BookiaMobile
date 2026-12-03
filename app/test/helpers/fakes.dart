@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/core/location/location_providers.dart';
 import 'package:bookia_mobile/core/location/location_service.dart';
+import 'package:bookia_mobile/features/home/domain/entities/showcase.dart';
 import 'package:bookia_mobile/features/home/domain/repositories/home_repository.dart';
 import 'package:bookia_mobile/features/home/presentation/providers.dart';
 import 'package:bookia_mobile/features/onboarding/domain/repositories/onboarding_repository.dart';
@@ -17,7 +18,12 @@ import 'package:mocktail/mocktail.dart';
 
 import '../features/profile/profile_test_helpers.dart';
 
-class MockHomeRepository extends Mock implements HomeRepository {}
+/// Home repository with nothing in the showcases unless a test says so.
+class MockHomeRepository extends Mock implements HomeRepository {
+  MockHomeRepository() {
+    when(getShowcase).thenAnswer((_) async => const ShowcaseData());
+  }
+}
 
 class MockSearchRepository extends Mock implements SearchRepository {}
 

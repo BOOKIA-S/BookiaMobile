@@ -171,6 +171,8 @@ void main() {
       );
       expect(find.text('Según tus búsquedas en este teléfono'), findsOneWidget);
       expect(find.text('Agotado'), findsOneWidget);
+      await tester.ensureVisible(find.text('Libro pp'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Libro pp'));
       await tester.pumpAndSettle();
       expect(router.state.uri.toString(), '/books/pp');
