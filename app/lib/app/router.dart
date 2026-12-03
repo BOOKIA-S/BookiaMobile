@@ -5,6 +5,7 @@ import 'package:bookia_mobile/features/auth/presentation/pages/auth_page.dart';
 import 'package:bookia_mobile/features/books/presentation/pages/book_detail_page.dart';
 import 'package:bookia_mobile/features/home/presentation/pages/home_page.dart';
 import 'package:bookia_mobile/features/onboarding/presentation/pages/location_permission_page.dart';
+import 'package:bookia_mobile/features/profile/presentation/pages/alerts_page.dart';
 import 'package:bookia_mobile/features/profile/presentation/pages/change_password_page.dart';
 import 'package:bookia_mobile/features/profile/presentation/pages/delete_account_page.dart';
 import 'package:bookia_mobile/features/profile/presentation/pages/favorites_page.dart';
@@ -38,6 +39,7 @@ abstract final class AppRoutes {
   static const reservations = '/reservations';
   static const profile = '/profile';
   static const profileFavorites = '/profile/favorites';
+  static const profileAlerts = '/profile/alerts';
   static const profilePassword = '/profile/password';
   static const profilePrivacy = '/profile/privacy';
   static const profileDeleteAccount = '/profile/delete-account';
@@ -170,6 +172,10 @@ GoRouter createRouter({
     GoRoute(
       path: AppRoutes.profileFavorites,
       builder: (_, _) => const FavoritesPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.profileAlerts,
+      builder: (_, _) => const AlertsPage(),
     ),
     GoRoute(
       path: AppRoutes.profilePassword,
