@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 
 /// Scanner of the pickup QR: reads the reservation of the reader, shows what
 /// is being handed over and marks it as `entregada` once the staff confirms.
+/// When the camera fails, the short code (`BK-1A2B`) can be typed instead.
 class PickupScanPage extends ConsumerStatefulWidget {
   const PickupScanPage({super.key});
 
@@ -24,8 +25,15 @@ class PickupScanPage extends ConsumerStatefulWidget {
 class _PickupScanPageState extends ConsumerState<PickupScanPage> {
   static const _hint = 'Apunta al código QR de la reserva';
 
+  final _code = TextEditingController();
   bool _busy = false;
   String _message = _hint;
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
 
   void _show(String message) {
     if (mounted) setState(() => _message = message);
@@ -39,13 +47,29 @@ class _PickupScanPageState extends ConsumerState<PickupScanPage> {
   };
 
   Future<void> _onCode(String code) async {
-    final panel = ref.read(storePanelProvider).value;
-    if (_busy || panel == null) return;
+    var panel = ref.read(storePanelProvider).value;
+    if (_busy || panel == null || code.trim().isEmpty) return;
     _busy = true;
     try {
-      switch (panel.lookupPickup(code)) {
+      var found = panel.lookupPickup(code);
+      // A reservation made after the panel was opened is not in the list
+      // yet: reload once before saying the code is unknown.
+      if (found is PickupNotFound) {
+        _show('Buscando la reserva…');
+        try {
+          panel = await ref.refresh(storePanelProvider.future);
+          found = panel.lookupPickup(code);
+        } on Failure catch (failure) {
+          _show(failure.message);
+          return;
+        }
+      }
+      if (!mounted) return;
+      switch (found) {
         case PickupNotFound():
           _show('Este código no es de una reserva de tu tienda.');
+        case PickupAmbiguous():
+          _show('Hay más de una reserva con ese código. Escanea el QR.');
         case PickupUnavailable(:final reservation):
           _show(_unavailable(reservation.status));
         case PickupReady(:final reservation):
@@ -88,7 +112,29 @@ class _PickupScanPageState extends ConsumerState<PickupScanPage> {
                 ),
                 Padding(
                   padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Text(_message, textAlign: TextAlign.center),
+                  child: Column(
+                    children: [
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(_message, textAlign: TextAlign.center),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      TextField(
+                        controller: _code,
+                        textCapitalization: TextCapitalization.characters,
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          labelText: 'O escribe el código (ej. BK-1A2B)',
+                          suffixIcon: IconButton(
+                            tooltip: 'Buscar código',
+                            icon: const Icon(Icons.search),
+                            onPressed: () => unawaited(_onCode(_code.text)),
+                          ),
+                        ),
+                        onSubmitted: (code) => unawaited(_onCode(code)),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             )

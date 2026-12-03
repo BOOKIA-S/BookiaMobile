@@ -22,6 +22,7 @@ class PanelIndicators extends StatelessWidget {
       runSpacing: AppSpacing.md,
       children: [
         _Indicator('Por confirmar', '${panel.pending.length}'),
+        _Indicator('Por entregar', '${panel.readyToDeliver.length}'),
         if (titles != null) _Indicator('Títulos en catálogo', '$titles'),
         if (soldOut != null) _Indicator('Ofertas agotadas', '$soldOut'),
         _Indicator('Apartado del mes', mxn.format(panel.monthAmount(now))),

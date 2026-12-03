@@ -25,11 +25,18 @@ class StaffRepositoryImpl implements StaffRepository {
 
   @override
   Future<List<Reservation>> listReservations() async => _parse(
-    () async => [
-      for (final item in await _remote.manage())
-        ReservationDto.fromJson(item).toEntity(),
-    ],
+    () async => [for (final item in await _remote.manage()) ?_orSkip(item)],
   );
+
+  /// A reservation whose book was deleted (`book_id: null`) cannot be
+  /// shown; it is left out instead of breaking the whole desk.
+  static Reservation? _orSkip(Map<String, dynamic> item) {
+    try {
+      return ReservationDto.fromJson(item).toEntity();
+    } on FormatException {
+      return null;
+    }
+  }
 
   @override
   Future<Reservation> confirm(String reservationId) =>

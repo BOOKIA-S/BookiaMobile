@@ -19,6 +19,7 @@ class Reservation {
     this.updatedAt,
     this.book,
     this.store,
+    this.reader,
   });
 
   final String id;
@@ -39,6 +40,9 @@ class Reservation {
   final ReservationBook? book;
   final ReservationStore? store;
 
+  /// Who made it; only the staff desk (`GET /reservations/manage`) sends it.
+  final ReservationReader? reader;
+
   /// Amount to pay in the store, with the price confirmed by the server.
   double get total => price * quantity;
 
@@ -48,6 +52,17 @@ class Reservation {
     final tail = id.length <= 4 ? id : id.substring(id.length - 4);
     return 'BK-${tail.toUpperCase()}';
   }
+}
+
+/// `user` object of a reservation of the staff desk.
+class ReservationReader {
+  const ReservationReader({required this.name, required this.email});
+
+  final String name;
+  final String email;
+
+  /// The name, or the e-mail when the account has no name (same as the web).
+  String get displayName => name.trim().isEmpty ? email : name.trim();
 }
 
 /// `book` object of a populated reservation.

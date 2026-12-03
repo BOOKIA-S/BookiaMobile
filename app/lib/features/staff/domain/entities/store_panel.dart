@@ -30,6 +30,13 @@ class StorePanel {
       if (r.status is Pending) r,
   ];
 
+  /// Confirmed reservations waiting at the counter, the one that expires
+  /// first on top (the staff hands them over with Entregar).
+  List<Reservation> get readyToDeliver => [
+    for (final r in reservations)
+      if (r.status is Confirmed) r,
+  ]..sort((a, b) => a.expiresAt.compareTo(b.expiresAt));
+
   /// Titles in the catalog, or null without a store.
   int? get catalogTitles => offers?.length;
 
@@ -65,17 +72,35 @@ class StorePanel {
     return total;
   }
 
-  /// Looks the reservation of a scanned QR up. The QR carries the full
-  /// reservation `_id`; only pending or confirmed ones can be handed over.
+  /// Looks the reservation of a scanned QR or a typed code up. The QR
+  /// carries the full reservation `_id`; the reader can also read aloud the
+  /// short code of the app (`BK-1A2B`) or the folio of the web (`9F1A2B`).
+  /// Only pending or confirmed reservations can be handed over.
   PickupLookup lookupPickup(String scanned) {
-    final id = scanned.trim();
+    final code = scanned.trim().toLowerCase();
     for (final r in reservations) {
-      if (r.id != id) continue;
-      final open = r.status is Pending || r.status is Confirmed;
-      return open ? PickupReady(r) : PickupUnavailable(r);
+      if (r.id.toLowerCase() == code) return _pickup(r);
     }
+    final tail = code.startsWith('bk-') ? code.substring(3) : code;
+    if (tail.length < 4 || tail.length > 8) return const PickupNotFound();
+    final matches = [
+      for (final r in reservations)
+        if (r.id.toLowerCase().endsWith(tail)) r,
+    ];
+    final open = [
+      for (final r in matches)
+        if (r.status is Pending || r.status is Confirmed) r,
+    ];
+    if (open.length > 1) return const PickupAmbiguous();
+    if (open.length == 1) return PickupReady(open.single);
+    if (matches.length == 1) return PickupUnavailable(matches.single);
     return const PickupNotFound();
   }
+
+  static PickupLookup _pickup(Reservation r) =>
+      r.status is Pending || r.status is Confirmed
+      ? PickupReady(r)
+      : PickupUnavailable(r);
 
   /// The offer of the catalog with [id], or null when it is not there.
   StoreOffer? offerById(String id) {
@@ -122,5 +147,6 @@ class StorePanel {
         updatedAt: updated.updatedAt ?? old.updatedAt,
         book: updated.book ?? old.book,
         store: updated.store ?? old.store,
+        reader: updated.reader ?? old.reader,
       );
 }

@@ -137,6 +137,8 @@ void main() {
     ) async {
       await pump(tester);
       await tester.scrollUntilVisible(find.text('Libro a'), 200);
+      await tester.ensureVisible(find.text('Libro a'));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Libro a'));
       await tester.pumpAndSettle();

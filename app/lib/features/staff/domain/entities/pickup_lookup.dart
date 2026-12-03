@@ -19,6 +19,12 @@ final class PickupUnavailable extends PickupLookup {
   final Reservation reservation;
 }
 
+/// A short code that matches more than one open reservation: the staff must
+/// scan the QR or type the full code.
+final class PickupAmbiguous extends PickupLookup {
+  const PickupAmbiguous();
+}
+
 /// A code that is not a reservation of this desk.
 final class PickupNotFound extends PickupLookup {
   const PickupNotFound();

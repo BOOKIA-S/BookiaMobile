@@ -5,6 +5,7 @@ import 'package:bookia_mobile/features/staff/domain/entities/staff_profile.dart'
 extension StaffProfileMapper on StaffProfileDto {
   StaffProfile toEntity() => StaffProfile(
     name: name,
+    email: email,
     role: role,
     storeId: storeId,
     mustChangePassword: mustChangePassword,
