@@ -1,6 +1,7 @@
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 import 'package:bookia_mobile/features/stores/domain/usecases/walking_minutes.dart';
+import 'package:bookia_mobile/features/stores/presentation/widgets/open_status_line.dart';
 import 'package:bookia_mobile/features/stores/presentation/widgets/store_actions_bar.dart';
 import 'package:bookia_mobile/features/stores/presentation/widgets/store_tile.dart';
 import 'package:flutter/material.dart';
@@ -41,6 +42,7 @@ class StoreQuickCard extends StatelessWidget {
                   Text(store.name, style: text.titleMedium),
                   const SizedBox(height: AppSpacing.xs),
                   Text(store.address),
+                  OpenStatusLine(schedule: store.schedule),
                   if (km != null) ...[
                     const SizedBox(height: AppSpacing.xs),
                     Text(
