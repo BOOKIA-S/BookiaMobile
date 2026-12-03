@@ -1,4 +1,5 @@
 import 'package:bookia_mobile/app/app.dart';
+import 'package:bookia_mobile/core/widgets/brand.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -15,6 +16,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.widgetWithText(AppBar, 'Inicio'), findsOneWidget);
+    // The home bar carries the BOOKIA wordmark, like the web header.
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byType(BookiaWordmark),
+      ),
+      findsOneWidget,
+    );
   });
 }

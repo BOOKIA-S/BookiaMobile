@@ -5,6 +5,7 @@ import 'package:bookia_mobile/core/alerts/stock_alerts_controller.dart';
 import 'package:bookia_mobile/core/error/failure.dart';
 import 'package:bookia_mobile/core/session/session_providers.dart';
 import 'package:bookia_mobile/core/session/session_status.dart';
+import 'package:bookia_mobile/core/widgets/empty_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -83,13 +84,13 @@ class _AlertsList extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             if (alerts.isEmpty) ...[
-              const _Message(
-                text:
+              EmptyState(
+                icon: Icons.notifications_none,
+                title: 'Sin avisos pendientes',
+                message:
                     'No esperas ningún libro. En la ficha de un libro agotado '
                     'toca "Avísame cuando llegue".',
-              ),
-              Center(
-                child: TextButton(
+                action: OutlinedButton(
                   onPressed: () => context.go(AppRoutes.search),
                   child: const Text('Buscar libros'),
                 ),

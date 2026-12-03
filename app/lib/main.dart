@@ -1,4 +1,5 @@
 import 'package:bookia_mobile/app/app.dart';
+import 'package:bookia_mobile/app/font_licenses.dart';
 import 'package:bookia_mobile/core/notifications/firebase_push_service.dart';
 import 'package:bookia_mobile/core/notifications/push_providers.dart';
 import 'package:bookia_mobile/core/preferences/preferences_providers.dart';
@@ -11,6 +12,7 @@ import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicenses();
   // Offline cache of searches (I2-10). Never holds the token (SEG-01).
   await Hive.initFlutter();
   final searchCache = await HiveSearchCacheDataSource.open();

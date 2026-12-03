@@ -35,7 +35,15 @@ void main() {
       find.textContaining('Inicia sesión para ver tu perfil'),
       findsOneWidget,
     );
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Iniciar sesión'),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Iniciar sesión'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Iniciar sesión'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Iniciar sesión'));
     await tester.pumpAndSettle();
@@ -50,7 +58,12 @@ void main() {
       find.widgetWithText(TextFormField, 'Contraseña'),
       'password123',
     );
+    await tester.ensureVisible(find.text('Acceso staff'));
     await tester.tap(find.text('Acceso staff'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Iniciar sesión'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Iniciar sesión'));
     await tester.pumpAndSettle();
@@ -65,6 +78,10 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.tap(find.text('Cerrar sesión'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Cerrar sesión'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Cerrar sesión'));
     await tester.pumpAndSettle();
@@ -101,6 +118,10 @@ void main() {
       find.widgetWithText(TextFormField, 'Contraseña'),
       '1234567',
     );
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Crear cuenta'),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Crear cuenta'));
     await tester.pumpAndSettle();
     expect(find.text('Escribe tu nombre'), findsOneWidget);
@@ -113,6 +134,10 @@ void main() {
       find.widgetWithText(TextFormField, 'Contraseña'),
       'password123',
     );
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Crear cuenta'),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Crear cuenta'));
     await tester.pumpAndSettle();
     expect(repository.action, 'register');
@@ -143,6 +168,10 @@ void main() {
       find.widgetWithText(TextFormField, 'Contraseña'),
       'short',
     );
+    await tester.ensureVisible(
+      find.widgetWithText(FilledButton, 'Iniciar sesión'),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Iniciar sesión'));
     await tester.pumpAndSettle();
     expect(repository.calls, 1);
@@ -176,6 +205,10 @@ void main() {
         find.widgetWithText(TextFormField, 'Contraseña'),
         'password123',
       );
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Iniciar sesión'),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Iniciar sesión'));
       await tester.pump();
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -192,6 +225,10 @@ void main() {
       );
       expect(find.textContaining('secret'), findsNothing);
       repository.next = null;
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Iniciar sesión'),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Iniciar sesión'));
       await tester.pumpAndSettle();
       expect(find.text('Editar nombre'), findsOneWidget);
