@@ -6,11 +6,14 @@ name: release
 # the dependency report (LIC-02). A published Release is a "deployment" for
 # DORA (§9, S-3).
 #
-# Optional secrets to sign the APK with the release key:
-#   ANDROID_KEYSTORE_BASE64   base64 of the .jks file
-#   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
-# Without them the APK is signed with the debug key (installable for tests).
-# BOOKIA_API_TOKEN: read-only token for BOOKIA-S/BookiaAPI (same as api-service).
+# Required to publish (the release stops before building when one is missing):
+#   secrets ANDROID_KEYSTORE_BASE64 (base64 of the .jks file),
+#           ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+#   vars    API_BASE_URL   public https URL of the API, e.g. https://api.example.mx/api
+# Optional: secret MAPS_API_KEY (Google Maps for screen 08; without it the map
+# stays grey). BOOKIA_API_TOKEN: read-only token for BOOKIA-S/BookiaAPI.
+# A release APK is never signed with the debug key nor built for the emulator
+# address 10.0.2.2, and it is only built after analyze and tests pass.
 
 on:
   push:
@@ -33,8 +36,48 @@ env:
   TAG: ${{ github.event.inputs.tag || github.ref_name }}
 
 jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Release guard tests
+        run: bash ../scripts/check_release_inputs_test.sh
+
+      - name: Release inputs
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: bash ../scripts/check_release_inputs.sh
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Tests
+        run: flutter test
+
   apk:
     name: apk
+    needs: [checks]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -59,17 +102,13 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Prepare the release key (optional)
+      - name: Prepare the release key
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-            echo "Firma: llave de release" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "Firma: llave de depuración (faltan los secretos ANDROID_KEYSTORE_*)" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "Firma: llave de release" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build release APK
         env:
@@ -77,12 +116,14 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           API_BASE_URL: ${{ vars.API_BASE_URL }}
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+          BOOKIA_REQUIRE_RELEASE_KEY: "true"
         run: |
           version="${TAG#v}"
           flutter build apk --release \
             --build-name="$version" \
             --build-number="${{ github.run_number }}" \
-            --dart-define=API_BASE_URL="${API_BASE_URL:-http://10.0.2.2:4000/api}"
+            --dart-define=API_BASE_URL="$API_BASE_URL"
           mkdir -p ../dist
           cp build/app/outputs/flutter-apk/app-release.apk "../dist/bookia-$TAG.apk"
           (cd ../dist && sha256sum "bookia-$TAG.apk" > "bookia-$TAG.apk.sha256")
@@ -103,6 +144,7 @@ jobs:
 
   api-image:
     name: api-image
+    needs: [checks]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
