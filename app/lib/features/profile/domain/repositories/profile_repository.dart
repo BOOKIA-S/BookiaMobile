@@ -14,6 +14,10 @@ abstract interface class ProfileRepository {
     required String newPassword,
   });
 
+  /// `DELETE /auth/me`: removes the reader account, its favorites, alerts,
+  /// devices and reservations (active ones are cancelled first).
+  Future<void> deleteAccount({required String password});
+
   /// Number of `pendiente`/`confirmada` reservations that have not expired.
   Future<int> activeReservationCount();
 }

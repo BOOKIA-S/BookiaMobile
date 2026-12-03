@@ -60,4 +60,13 @@ class AuthController extends Notifier<AsyncValue<AuthSession?>> {
     ref.read(currentSessionProvider.notifier).set(const GuestSession());
     state = const AsyncData(null);
   }
+
+  /// Ends the session on this phone without calling the API: used after the
+  /// account was deleted, when the server already removed its devices.
+  Future<void> forgetSession() async {
+    ref.read(pushRegistrationProvider.notifier).forget();
+    await ref.read(tokenStorageProvider).clearToken();
+    ref.read(currentSessionProvider.notifier).set(const GuestSession());
+    state = const AsyncData(null);
+  }
 }

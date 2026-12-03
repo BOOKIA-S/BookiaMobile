@@ -11,6 +11,7 @@ import 'package:bookia_mobile/features/profile/domain/entities/profile_user.dart
 import 'package:bookia_mobile/features/profile/domain/repositories/profile_repository.dart';
 import 'package:bookia_mobile/features/profile/domain/usecases/change_password.dart';
 import 'package:bookia_mobile/features/profile/domain/usecases/count_active_reservations.dart';
+import 'package:bookia_mobile/features/profile/domain/usecases/delete_account.dart';
 import 'package:bookia_mobile/features/profile/domain/usecases/load_profile.dart';
 import 'package:bookia_mobile/features/profile/domain/usecases/update_name.dart';
 import 'package:bookia_mobile/features/profile/presentation/controllers/profile_controller.dart';
@@ -32,6 +33,10 @@ final updateNameProvider = Provider<UpdateName>(
 
 final changePasswordProvider = Provider<ChangePassword>(
   (ref) => ChangePassword(ref.watch(profileRepositoryProvider)),
+);
+
+final deleteAccountProvider = Provider<DeleteAccount>(
+  (ref) => DeleteAccount(ref.watch(profileRepositoryProvider)),
 );
 
 final countActiveReservationsProvider = Provider<CountActiveReservations>(

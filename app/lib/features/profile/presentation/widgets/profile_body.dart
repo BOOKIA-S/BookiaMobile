@@ -17,6 +17,7 @@ class ProfileBody extends StatelessWidget {
     required this.onPrivacy,
     required this.onStaff,
     required this.onLogout,
+    required this.onDeleteAccount,
     required this.onRefresh,
     super.key,
   });
@@ -28,6 +29,7 @@ class ProfileBody extends StatelessWidget {
   final VoidCallback onPrivacy;
   final VoidCallback onStaff;
   final VoidCallback onLogout;
+  final VoidCallback onDeleteAccount;
   final Future<void> Function() onRefresh;
 
   @override
@@ -62,6 +64,7 @@ class ProfileBody extends StatelessWidget {
             onPassword: onPassword,
             onPrivacy: onPrivacy,
             onLogout: onLogout,
+            onDeleteAccount: session.role == 'reader' ? onDeleteAccount : null,
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(

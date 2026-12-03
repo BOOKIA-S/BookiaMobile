@@ -20,6 +20,10 @@ class ProfileRemoteDataSource {
     body: {'current_password': currentPassword, 'new_password': newPassword},
   );
 
+  /// `DELETE /auth/me` with the password; 204 on success.
+  Future<void> deleteAccount(String password) =>
+      _api.delete<Object?>('/auth/me', body: {'password': password});
+
   Future<Map<String, dynamic>> reservationsMine() =>
       _api.get<Map<String, dynamic>>('/reservations/mine');
 }

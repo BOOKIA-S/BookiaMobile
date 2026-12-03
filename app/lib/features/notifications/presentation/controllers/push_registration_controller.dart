@@ -59,6 +59,12 @@ class PushRegistrationController extends Notifier<String?> {
     }
   }
 
+  /// Stops tracking the token without telling the API (the account is gone).
+  void forget() {
+    _stopRefresh();
+    state = null;
+  }
+
   Future<void> _send(String token) async {
     final push = ref.read(pushServiceProvider);
     try {
