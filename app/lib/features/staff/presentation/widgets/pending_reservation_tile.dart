@@ -1,6 +1,7 @@
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation.dart';
 import 'package:bookia_mobile/features/reservations/presentation/formatters.dart';
+import 'package:bookia_mobile/features/staff/presentation/widgets/reservation_people.dart';
 import 'package:flutter/material.dart';
 
 /// A reservation waiting for the staff, with Confirmar and Rechazar. Both
@@ -10,12 +11,16 @@ class PendingReservationTile extends StatefulWidget {
     required this.reservation,
     required this.onConfirm,
     required this.onReject,
+    this.showStore = false,
     super.key,
   });
 
   final Reservation reservation;
   final Future<void> Function() onConfirm;
   final Future<void> Function() onReject;
+
+  /// The admin sees every store, so each card says which one it is.
+  final bool showStore;
 
   @override
   State<PendingReservationTile> createState() => _PendingReservationTileState();
@@ -37,6 +42,7 @@ class _PendingReservationTileState extends State<PendingReservationTile> {
   Widget build(BuildContext context) {
     final r = widget.reservation;
     final text = Theme.of(context).textTheme;
+    final people = reservationPeople(r, showStore: widget.showStore);
     return Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Padding(
@@ -45,6 +51,7 @@ class _PendingReservationTileState extends State<PendingReservationTile> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(r.book?.title ?? 'Libro', style: text.titleMedium),
+            if (people.isNotEmpty) Text(people, style: text.bodyMedium),
             const SizedBox(height: AppSpacing.xs),
             Text('${r.shortCode} · vence ${formatDateTime(r.expiresAt)}'),
             Text(

@@ -238,4 +238,36 @@ void main() {
     );
     expect(find.text('simular lectura'), findsNothing);
   });
+
+  testWidgets('the short code can be typed when the camera fails', (
+    tester,
+  ) async {
+    desk([reservation('6b0db8d1288ca6a8725c1a2b')]);
+    when(() => staff.deliver('6b0db8d1288ca6a8725c1a2b')).thenAnswer(
+      (_) async =>
+          reservation('6b0db8d1288ca6a8725c1a2b', status: const Delivered()),
+    );
+    await openScanner(tester);
+
+    await tester.enterText(find.byType(TextField), 'bk-1a2b');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Marcar entregada'));
+    await tester.pumpAndSettle();
+
+    verify(() => staff.deliver('6b0db8d1288ca6a8725c1a2b')).called(1);
+  });
+
+  testWidgets('a reservation made after opening the panel is found', (
+    tester,
+  ) async {
+    desk([]);
+    await openScanner(tester, code: 'r9');
+    desk([reservation('r9')]);
+
+    await scan(tester);
+
+    verify(() => staff.listReservations()).called(2);
+    expect(find.text('Entregar reserva'), findsOneWidget);
+  });
 }

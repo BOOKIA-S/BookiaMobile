@@ -30,6 +30,10 @@ extension ReservationMapper on ReservationDto {
       ),
       null => null,
     },
+    reader: switch (reader) {
+      final u? => ReservationReader(name: u.name, email: u.email),
+      null => null,
+    },
   );
 }
 

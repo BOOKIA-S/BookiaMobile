@@ -5,9 +5,12 @@ class StaffProfile {
     required this.role,
     required this.mustChangePassword,
     this.storeId,
+    this.email = '',
   });
 
   final String name;
+
+  final String email;
 
   /// `store_owner` or `admin`.
   final String role;
@@ -19,4 +22,7 @@ class StaffProfile {
   final bool mustChangePassword;
 
   bool get isAdmin => role == 'admin';
+
+  /// The name, or the e-mail when the seed left the account without one.
+  String get displayName => name.trim().isEmpty ? email : name.trim();
 }
