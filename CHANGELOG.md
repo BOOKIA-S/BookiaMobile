@@ -4,6 +4,11 @@ Todos los cambios importantes de BOOKIA Móvil se anotan aquí. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen
 [SemVer](https://semver.org/lang/es/) (docs/CONSTITUTION.md §6.5).
 
+## [Sin publicar]
+
+### Agregado
+- **¿Olvidaste tu contraseña? (14):** enlace en Iniciar sesión y pantalla para pedir por correo el enlace que abre la web para elegir una contraseña nueva, con la misma respuesta exista o no la cuenta.
+
 ## [1.0.1] - 2026-12-07
 
 Cierre de pendientes de la entrega final y paridad con BookiaWeb.

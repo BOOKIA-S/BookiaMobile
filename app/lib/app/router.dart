@@ -2,6 +2,7 @@ import 'package:bookia_mobile/app/app_shell.dart';
 import 'package:bookia_mobile/core/session/session_status.dart';
 import 'package:bookia_mobile/core/widgets/placeholder_page.dart';
 import 'package:bookia_mobile/features/auth/presentation/pages/auth_page.dart';
+import 'package:bookia_mobile/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:bookia_mobile/features/books/presentation/pages/book_detail_page.dart';
 import 'package:bookia_mobile/features/home/presentation/pages/home_page.dart';
 import 'package:bookia_mobile/features/onboarding/presentation/pages/location_permission_page.dart';
@@ -44,6 +45,9 @@ abstract final class AppRoutes {
   static const profilePrivacy = '/profile/privacy';
   static const profileDeleteAccount = '/profile/delete-account';
   static const auth = '/auth';
+
+  /// "¿Olvidaste tu contraseña?", pushed from the login screen.
+  static const forgotPassword = '/auth/forgot-password';
   static const staff = '/staff';
 
   /// Screen 17 for [offerId] of the store of the signed-in staff.
@@ -157,6 +161,12 @@ GoRouter createRouter({
       builder: (_, _) => const LocationPermissionPage(),
     ),
     GoRoute(path: AppRoutes.auth, builder: (_, _) => const AuthPage()),
+    GoRoute(
+      path: AppRoutes.forgotPassword,
+      builder: (_, state) => ForgotPasswordPage(
+        initialEmail: state.extra is String ? state.extra as String : null,
+      ),
+    ),
     GoRoute(path: AppRoutes.staff, builder: (_, _) => const StaffPanelPage()),
     GoRoute(
       path: AppRoutes.staffPickup,

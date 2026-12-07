@@ -172,6 +172,19 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                 ? 'La contraseña debe tener entre 8 y 200 caracteres'
                 : null,
           ),
+          if (!_register)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: session.isLoading
+                    ? null
+                    : () => context.push(
+                        AppRoutes.forgotPassword,
+                        extra: _email.text.trim(),
+                      ),
+                child: const Text('¿Olvidaste tu contraseña?'),
+              ),
+            ),
           const SizedBox(height: AppSpacing.lg),
           if (session.isLoading)
             const Center(child: CircularProgressIndicator()),
