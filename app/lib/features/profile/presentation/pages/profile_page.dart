@@ -114,6 +114,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           onPrivacy: () => context.push<void>(AppRoutes.profilePrivacy),
           onStaff: () => context.go(AppRoutes.staff),
           onLogout: _confirmLogout,
+          onDeleteAccount: () =>
+              context.push<void>(AppRoutes.profileDeleteAccount),
           onRefresh: () async {
             ref.invalidate(profileProvider);
             ref.invalidate(activeReservationsProvider);

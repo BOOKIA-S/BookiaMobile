@@ -13,14 +13,17 @@ if (file("google-services.json").exists()) {
 }
 
 // Screen 08: Google Maps key from android/local.properties (MAPS_API_KEY),
-// which is not in Git. Without it the map stays grey; nothing else breaks.
+// which is not in Git, or from the MAPS_API_KEY environment variable (CI
+// secret). Without it the map stays grey; nothing else breaks.
 val mapsApiKey: String =
     Properties()
         .apply {
             val file = rootProject.file("local.properties")
             if (file.exists()) file.inputStream().use { load(it) }
         }
-        .getProperty("MAPS_API_KEY", "")
+        .getProperty("MAPS_API_KEY")
+        ?: System.getenv("MAPS_API_KEY")
+        ?: ""
 
 android {
     namespace = "mx.bookia.bookia_mobile"
@@ -50,8 +53,12 @@ android {
     }
 
     // Release key comes from CI secrets (.github/workflows/release.yml); never
-    // from the repo (COD-06). Without it, release builds use the debug key.
+    // from the repo (COD-06). Without it, local release builds use the debug
+    // key, but the release workflow (BOOKIA_REQUIRE_RELEASE_KEY) stops instead.
     val releaseKeystore = System.getenv("ANDROID_KEYSTORE_PATH")
+    if (releaseKeystore == null && System.getenv("BOOKIA_REQUIRE_RELEASE_KEY") == "true") {
+        throw GradleException("ANDROID_KEYSTORE_PATH is required to build a published release")
+    }
     signingConfigs {
         if (releaseKeystore != null) {
             create("release") {

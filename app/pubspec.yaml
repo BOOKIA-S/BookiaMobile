@@ -3,7 +3,7 @@ description: "BOOKIA Mobile: find, compare and reserve books in Huauchinango boo
 publish_to: 'none'
 
 # SemVer (docs/CONSTITUTION.md 6.5). Jaime bumps it on each weekly release.
-version: 1.0.0+4
+version: 1.0.1+5
 
 environment:
   sdk: ^3.13.7
@@ -39,3 +39,26 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Same typefaces as BookiaWeb (SIL OFL 1.1, licenses next to the files).
+  assets:
+    - assets/fonts/OFL-Literata.txt
+    - assets/fonts/OFL-SourceSans3.txt
+  fonts:
+    - family: Literata
+      fonts:
+        - asset: assets/fonts/Literata-Regular.ttf
+        - asset: assets/fonts/Literata-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Literata-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Literata-Bold.ttf
+          weight: 700
+    - family: SourceSans3
+      fonts:
+        - asset: assets/fonts/SourceSans3-Regular.ttf
+        - asset: assets/fonts/SourceSans3-Italic.ttf
+          style: italic
+        - asset: assets/fonts/SourceSans3-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/SourceSans3-Bold.ttf
+          weight: 700

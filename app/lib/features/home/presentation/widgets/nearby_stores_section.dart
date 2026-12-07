@@ -3,6 +3,7 @@ import 'package:bookia_mobile/core/error/failure.dart';
 import 'package:bookia_mobile/core/location/location_providers.dart';
 import 'package:bookia_mobile/features/home/presentation/controllers/nearby_stores_controller.dart';
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
+import 'package:bookia_mobile/features/stores/domain/usecases/open_status.dart';
 import 'package:bookia_mobile/features/stores/domain/usecases/walking_minutes.dart';
 import 'package:bookia_mobile/features/stores/presentation/widgets/store_tile.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 /// "Librerías cerca de ti" of screen 03: the nearest stores with distance
-/// and schedule, or an invitation to share the location.
+/// and whether they are open now, or an invitation to share the location.
 class NearbyStoresSection extends ConsumerWidget {
   const NearbyStoresSection({super.key});
 
@@ -84,16 +85,19 @@ class _NearbyTile extends StatelessWidget {
     final distance = km == null
         ? null
         : '${StoreTile.formatDistance(km)} · ${walkingMinutes(km)} min a pie';
+    // "Abierto hasta las 20:00" when the hours can be read, else the hours.
+    final hours =
+        openStatus(store.schedule, DateTime.now())?.label ?? store.schedule;
     return Card(
       child: ListTile(
         leading: const Icon(Icons.storefront),
         title: Text(store.name),
         subtitle: Text(
-          [?distance, ?store.schedule].join('\n'),
+          [?distance, ?hours].join('\n'),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        isThreeLine: distance != null && store.schedule != null,
+        isThreeLine: distance != null && hours != null,
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push<void>(AppRoutes.store(store.id)),
       ),

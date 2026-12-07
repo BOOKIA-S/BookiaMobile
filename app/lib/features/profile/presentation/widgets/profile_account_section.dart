@@ -1,4 +1,5 @@
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/widgets/contact_tile.dart';
 import 'package:flutter/material.dart';
 
 /// Account actions at the bottom of screen 15.
@@ -9,6 +10,7 @@ class ProfileAccountSection extends StatelessWidget {
     required this.onPassword,
     required this.onPrivacy,
     required this.onLogout,
+    this.onDeleteAccount,
     super.key,
   });
 
@@ -17,6 +19,10 @@ class ProfileAccountSection extends StatelessWidget {
   final VoidCallback onPassword;
   final VoidCallback onPrivacy;
   final VoidCallback onLogout;
+
+  /// Only readers can delete their own account (staff is removed by an
+  /// administrator), so the entry is hidden when this is null.
+  final VoidCallback? onDeleteAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +48,8 @@ class ProfileAccountSection extends StatelessWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: onPrivacy,
               ),
+              const Divider(height: 1),
+              const ContactTile(),
               if (staff) ...[
                 const Divider(height: 1),
                 ListTile(
@@ -57,6 +65,18 @@ class ProfileAccountSection extends StatelessWidget {
                 title: Text('Cerrar sesión', style: TextStyle(color: error)),
                 onTap: onLogout,
               ),
+              if (onDeleteAccount != null) ...[
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.delete_forever_outlined, color: error),
+                  title: Text(
+                    'Eliminar mi cuenta',
+                    style: TextStyle(color: error),
+                  ),
+                  subtitle: const Text('Borra tu cuenta y todos tus datos'),
+                  onTap: onDeleteAccount,
+                ),
+              ],
             ],
           ),
         ),

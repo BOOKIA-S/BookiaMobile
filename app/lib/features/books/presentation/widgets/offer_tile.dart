@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/app/theme/app_colors.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
+import 'package:bookia_mobile/core/utils/copies.dart';
 import 'package:bookia_mobile/features/books/domain/entities/book.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -78,10 +79,7 @@ class StockLabel extends StatelessWidget {
     final (label, color) = !offer.isAvailable
         ? ('Agotado', AppColors.textSecondary)
         : offer.isLow
-        ? (
-            offer.stock == 1 ? 'Última pieza' : 'Últimas ${offer.stock}',
-            AppColors.warning,
-          )
+        ? (lastCopiesLabel(offer.stock), AppColors.warning)
         : ('${offer.stock} disponibles', AppColors.success);
     return Text(label, style: TextStyle(color: color, fontSize: 12));
   }

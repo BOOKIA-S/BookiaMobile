@@ -19,7 +19,7 @@ void main() {
   });
 
   test('titles use the serif family and body text does not', () {
-    expect(theme.textTheme.headlineSmall!.fontFamily, 'serif');
-    expect(theme.textTheme.bodyLarge!.fontFamily, isNot('serif'));
+    expect(theme.textTheme.headlineSmall!.fontFamily, AppFonts.serif);
+    expect(theme.textTheme.bodyLarge!.fontFamily, AppFonts.sans);
   });
 }

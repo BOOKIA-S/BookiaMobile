@@ -11,6 +11,7 @@ extension BookMapper on BookDto {
     publisher: _orNull(publisher),
     edition: _orNull(edition),
     isbn: _orNull(isbn),
+    coverUrl: _orNull(coverUrl),
     offers: [for (final o in offers) o.toEntity()],
   );
 }

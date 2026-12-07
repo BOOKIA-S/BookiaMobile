@@ -6,7 +6,7 @@
     <!-- Screen 13: push notifications (Android 13+ asks the user) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
-        android:label="bookia_mobile"
+        android:label="BOOKIA"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

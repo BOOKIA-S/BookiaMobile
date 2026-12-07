@@ -35,6 +35,7 @@ class StoreOffer {
     required this.price,
     required this.stock,
     required this.isAvailable,
+    this.featuredNote,
   });
 
   final String id;
@@ -45,8 +46,24 @@ class StoreOffer {
   final int stock;
   final bool isAvailable;
 
+  /// "Selección del librero": why the store recommends this book, or null.
+  final String? featuredNote;
+
   /// Amber badge: in stock but 2 copies or fewer.
   bool get isLowStock => isAvailable && stock <= 2;
+
+  /// Same offer with a new price, stock or availability.
+  StoreOffer copyWith({double? price, int? stock, bool? isAvailable}) =>
+      StoreOffer(
+        id: id,
+        bookId: bookId,
+        title: title,
+        author: author,
+        price: price ?? this.price,
+        stock: stock ?? this.stock,
+        isAvailable: isAvailable ?? this.isAvailable,
+        featuredNote: featuredNote,
+      );
 }
 
 /// Result of `GET /stores/:id`: the store and its catalog.

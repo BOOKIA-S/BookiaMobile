@@ -64,7 +64,7 @@ void main() {
     expect(sol < centro && centro < rincon, isTrue);
     expect(find.text('Mejor precio'), findsOneWidget);
     expect(find.text('6 disponibles'), findsOneWidget);
-    expect(find.text('Últimas 2'), findsOneWidget);
+    expect(find.text('Últimos 2'), findsOneWidget);
     expect(find.text('Agotado'), findsOneWidget);
   });
 

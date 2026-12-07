@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation.dart';
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation_status.dart';
+import 'package:bookia_mobile/features/staff/domain/entities/pickup_lookup.dart';
 import 'package:bookia_mobile/features/staff/domain/entities/staff_profile.dart';
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
 
@@ -29,6 +30,13 @@ class StorePanel {
       if (r.status is Pending) r,
   ];
 
+  /// Confirmed reservations waiting at the counter, the one that expires
+  /// first on top (the staff hands them over with Entregar).
+  List<Reservation> get readyToDeliver => [
+    for (final r in reservations)
+      if (r.status is Confirmed) r,
+  ]..sort((a, b) => a.expiresAt.compareTo(b.expiresAt));
+
   /// Titles in the catalog, or null without a store.
   int? get catalogTitles => offers?.length;
 
@@ -53,6 +61,65 @@ class StorePanel {
     }
     return total;
   }
+
+  /// Copies of [offerId] held by reservations still pending or confirmed.
+  int reservedCopies(String offerId) {
+    var total = 0;
+    for (final r in reservations) {
+      final held = r.status is Pending || r.status is Confirmed;
+      if (held && r.offerId == offerId) total += r.quantity;
+    }
+    return total;
+  }
+
+  /// Looks the reservation of a scanned QR or a typed code up. The QR
+  /// carries the full reservation `_id`; the reader can also read aloud the
+  /// short code of the app (`BK-1A2B`) or the folio of the web (`9F1A2B`).
+  /// Only pending or confirmed reservations can be handed over.
+  PickupLookup lookupPickup(String scanned) {
+    final code = scanned.trim().toLowerCase();
+    for (final r in reservations) {
+      if (r.id.toLowerCase() == code) return _pickup(r);
+    }
+    final tail = code.startsWith('bk-') ? code.substring(3) : code;
+    if (tail.length < 4 || tail.length > 8) return const PickupNotFound();
+    final matches = [
+      for (final r in reservations)
+        if (r.id.toLowerCase().endsWith(tail)) r,
+    ];
+    final open = [
+      for (final r in matches)
+        if (r.status is Pending || r.status is Confirmed) r,
+    ];
+    if (open.length > 1) return const PickupAmbiguous();
+    if (open.length == 1) return PickupReady(open.single);
+    if (matches.length == 1) return PickupUnavailable(matches.single);
+    return const PickupNotFound();
+  }
+
+  static PickupLookup _pickup(Reservation r) =>
+      r.status is Pending || r.status is Confirmed
+      ? PickupReady(r)
+      : PickupUnavailable(r);
+
+  /// The offer of the catalog with [id], or null when it is not there.
+  StoreOffer? offerById(String id) {
+    for (final o in offers ?? const <StoreOffer>[]) {
+      if (o.id == id) return o;
+    }
+    return null;
+  }
+
+  /// Same panel with [updated] in place of the offer of the same id.
+  StorePanel withOffer(StoreOffer updated) => StorePanel(
+    profile: profile,
+    store: store,
+    reservations: reservations,
+    offers: [
+      for (final o in offers ?? const <StoreOffer>[])
+        o.id == updated.id ? updated : o,
+    ],
+  );
 
   /// Same panel with [updated] in place of the reservation of the same id.
   /// What the answer of the API does not carry (book, store, dates) is kept.
@@ -80,5 +147,6 @@ class StorePanel {
         updatedAt: updated.updatedAt ?? old.updatedAt,
         book: updated.book ?? old.book,
         store: updated.store ?? old.store,
+        reader: updated.reader ?? old.reader,
       );
 }

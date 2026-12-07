@@ -1,5 +1,6 @@
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
 import 'package:bookia_mobile/core/error/failure.dart';
+import 'package:bookia_mobile/core/widgets/contact_tile.dart';
 import 'package:flutter/material.dart';
 
 class ProfileGuest extends StatelessWidget {
@@ -28,6 +29,8 @@ class ProfileGuest extends StatelessWidget {
               onPressed: onSignIn,
               child: const Text('Iniciar sesión'),
             ),
+            const SizedBox(height: AppSpacing.xl),
+            const Card(child: ContactTile()),
           ],
         ),
       ),

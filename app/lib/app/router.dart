@@ -5,7 +5,9 @@ import 'package:bookia_mobile/features/auth/presentation/pages/auth_page.dart';
 import 'package:bookia_mobile/features/books/presentation/pages/book_detail_page.dart';
 import 'package:bookia_mobile/features/home/presentation/pages/home_page.dart';
 import 'package:bookia_mobile/features/onboarding/presentation/pages/location_permission_page.dart';
+import 'package:bookia_mobile/features/profile/presentation/pages/alerts_page.dart';
 import 'package:bookia_mobile/features/profile/presentation/pages/change_password_page.dart';
+import 'package:bookia_mobile/features/profile/presentation/pages/delete_account_page.dart';
 import 'package:bookia_mobile/features/profile/presentation/pages/favorites_page.dart';
 import 'package:bookia_mobile/features/profile/presentation/pages/privacy_notice_page.dart';
 import 'package:bookia_mobile/features/profile/presentation/pages/profile_page.dart';
@@ -17,6 +19,8 @@ import 'package:bookia_mobile/features/scanner/presentation/pages/scanner_page.d
 import 'package:bookia_mobile/features/search/presentation/pages/search_results_page.dart';
 import 'package:bookia_mobile/features/search/presentation/search_query.dart';
 import 'package:bookia_mobile/features/splash/presentation/pages/splash_page.dart';
+import 'package:bookia_mobile/features/staff/presentation/pages/edit_offer_page.dart';
+import 'package:bookia_mobile/features/staff/presentation/pages/pickup_scan_page.dart';
 import 'package:bookia_mobile/features/staff/presentation/pages/staff_panel_page.dart';
 import 'package:bookia_mobile/features/stores/presentation/pages/store_detail_page.dart';
 import 'package:bookia_mobile/features/stores/presentation/pages/stores_list_page.dart';
@@ -35,10 +39,24 @@ abstract final class AppRoutes {
   static const reservations = '/reservations';
   static const profile = '/profile';
   static const profileFavorites = '/profile/favorites';
+  static const profileAlerts = '/profile/alerts';
   static const profilePassword = '/profile/password';
   static const profilePrivacy = '/profile/privacy';
+  static const profileDeleteAccount = '/profile/delete-account';
   static const auth = '/auth';
   static const staff = '/staff';
+
+  /// Screen 17 for [offerId] of the store of the signed-in staff.
+  static String staffOffer(String offerId) => '/staff/offers/$offerId';
+
+  static const staffOfferPattern = '/staff/offers/:id';
+
+  /// Scanner of the pickup QR, opened from the panel.
+  static const staffPickup = '/staff/pickup';
+
+  /// True for the panel and every screen below it.
+  static bool isStaffPath(String path) =>
+      path == staff || path.startsWith('$staff/');
   static const stores = '/stores';
   static const storeDetail = '/stores/:id';
 
@@ -123,7 +141,7 @@ GoRouter createRouter({
   redirect: session == null
       ? null
       : (_, state) {
-          if (state.uri.path == AppRoutes.staff) {
+          if (AppRoutes.isStaffPath(state.uri.path)) {
             final current = session();
             if (current is! SignedInSession) return AppRoutes.signIn();
             return AppRoutes.isStaffRole(current.role) ? null : AppRoutes.home;
@@ -140,11 +158,24 @@ GoRouter createRouter({
     ),
     GoRoute(path: AppRoutes.auth, builder: (_, _) => const AuthPage()),
     GoRoute(path: AppRoutes.staff, builder: (_, _) => const StaffPanelPage()),
+    GoRoute(
+      path: AppRoutes.staffPickup,
+      builder: (_, _) => const PickupScanPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.staffOfferPattern,
+      builder: (_, state) =>
+          EditOfferPage(offerId: state.pathParameters['id']!),
+    ),
     GoRoute(path: AppRoutes.stores, builder: (_, _) => const StoresListPage()),
     GoRoute(path: AppRoutes.scan, builder: (_, _) => const ScannerPage()),
     GoRoute(
       path: AppRoutes.profileFavorites,
       builder: (_, _) => const FavoritesPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.profileAlerts,
+      builder: (_, _) => const AlertsPage(),
     ),
     GoRoute(
       path: AppRoutes.profilePassword,
@@ -153,6 +184,10 @@ GoRouter createRouter({
     GoRoute(
       path: AppRoutes.profilePrivacy,
       builder: (_, _) => const PrivacyNoticePage(),
+    ),
+    GoRoute(
+      path: AppRoutes.profileDeleteAccount,
+      builder: (_, _) => const DeleteAccountPage(),
     ),
     GoRoute(
       path: AppRoutes.storeDetail,

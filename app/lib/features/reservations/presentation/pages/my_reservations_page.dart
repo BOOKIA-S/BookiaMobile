@@ -1,6 +1,7 @@
 import 'package:bookia_mobile/app/router.dart';
 import 'package:bookia_mobile/app/theme/app_spacing.dart';
 import 'package:bookia_mobile/core/error/failure.dart';
+import 'package:bookia_mobile/core/widgets/empty_state.dart';
 import 'package:bookia_mobile/features/reservations/domain/entities/reservation.dart';
 import 'package:bookia_mobile/features/reservations/presentation/controllers/my_reservations_controller.dart';
 import 'package:bookia_mobile/features/reservations/presentation/widgets/reservation_card.dart';
@@ -121,7 +122,13 @@ class _List extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (items.isEmpty) return _Message(text: empty);
+    if (items.isEmpty) {
+      return EmptyState(
+        icon: Icons.bookmark_border,
+        title: 'Nada apartado por ahora',
+        message: empty,
+      );
+    }
     return RefreshIndicator(
       onRefresh: () => ref.refresh(myReservationsProvider.future),
       child: ListView(
@@ -151,17 +158,12 @@ class _Message extends StatelessWidget {
   final VoidCallback? onAction;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, textAlign: TextAlign.center),
-          if (action != null)
-            TextButton(onPressed: onAction, child: Text(action!)),
-        ],
-      ),
-    ),
+  Widget build(BuildContext context) => EmptyState(
+    icon: action == 'Reintentar' ? Icons.cloud_off : Icons.lock_outline,
+    title: action == 'Reintentar' ? 'Algo salió mal' : 'Tus apartados',
+    message: text,
+    action: action == null
+        ? null
+        : FilledButton(onPressed: onAction, child: Text(action!)),
   );
 }

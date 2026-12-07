@@ -1,6 +1,6 @@
 import 'package:bookia_mobile/core/network/api_client.dart';
 
-/// Endpoints of the reservation desk used by screen 16.
+/// Endpoints of the staff screens: the reservation desk and the offers.
 class StaffRemoteDataSource {
   const StaffRemoteDataSource(this._api);
 
@@ -24,6 +24,15 @@ class StaffRemoteDataSource {
     }
     return reservations;
   }
+
+  Future<Map<String, dynamic>> updateOffer(
+    String id, {
+    required double price,
+    required int stock,
+  }) => _api.put<Map<String, dynamic>>(
+    '/offers/$id',
+    body: {'price': price, 'stock': stock},
+  );
 
   Future<Map<String, dynamic>> setStatus(String id, String status) =>
       _api.patch<Map<String, dynamic>>(

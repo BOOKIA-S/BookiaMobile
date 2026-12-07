@@ -9,6 +9,8 @@ class BookSummaryDto {
     required this.totalStock,
     required this.availableOffers,
     this.availableStoreIds = const [],
+    this.genre,
+    this.coverUrl,
   });
 
   /// Factory (PAT-05).
@@ -25,6 +27,8 @@ class BookSummaryDto {
       title: json['title'] as String? ?? '',
       author: json['author'] as String? ?? '',
       publisher: json['publisher'] as String? ?? '',
+      genre: json['genre'] as String?,
+      coverUrl: json['cover_url'] as String?,
       minPrice: (json['min_price'] as num?)?.toDouble(),
       totalStock: (json['total_stock'] as num?)?.toInt() ?? 0,
       availableOffers: available.length,
@@ -45,4 +49,6 @@ class BookSummaryDto {
 
   /// `offers[].store._id` of the offers with stock.
   final List<String> availableStoreIds;
+  final String? genre;
+  final String? coverUrl;
 }

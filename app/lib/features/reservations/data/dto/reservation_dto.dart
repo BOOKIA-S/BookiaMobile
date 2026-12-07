@@ -15,6 +15,7 @@ class ReservationDto {
     this.updatedAt,
     this.book,
     this.store,
+    this.reader,
   });
 
   /// Factory (PAT-05). Throws [FormatException] on a response the app cannot
@@ -55,6 +56,7 @@ class ReservationDto {
       updatedAt: _dateOrNull(json['updated_at']),
       book: _book(json['book']),
       store: _store(json['store']),
+      reader: _reader(json['user']),
     );
   }
 
@@ -71,6 +73,7 @@ class ReservationDto {
   final DateTime? updatedAt;
   final ReservationBookDto? book;
   final ReservationStoreDto? store;
+  final ReservationReaderDto? reader;
 
   /// Ids arrive as a string, or as a populated `{ _id }` object.
   static String? _idOf(Object? value) => switch (value) {
@@ -95,6 +98,14 @@ class ReservationDto {
   static ReservationBookDto? _book(Object? value) =>
       value is Map<String, dynamic> ? ReservationBookDto.fromJson(value) : null;
 
+  static ReservationReaderDto? _reader(Object? value) =>
+      value is Map<String, dynamic>
+      ? ReservationReaderDto(
+          name: value['name'] as String? ?? '',
+          email: value['email'] as String? ?? '',
+        )
+      : null;
+
   static ReservationStoreDto? _store(Object? value) =>
       value is Map<String, dynamic>
       ? ReservationStoreDto.fromJson(value)
@@ -118,6 +129,13 @@ class ReservationBookDto {
   final String id;
   final String title;
   final String author;
+}
+
+class ReservationReaderDto {
+  const ReservationReaderDto({required this.name, required this.email});
+
+  final String name;
+  final String email;
 }
 
 class ReservationStoreDto {

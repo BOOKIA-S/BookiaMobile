@@ -54,6 +54,9 @@ class FakeProfileRepository implements ProfileRepository {
   int updateCalls = 0;
   int passwordCalls = 0;
   int activityCalls = 0;
+  int deleteCalls = 0;
+  String? deletedWith;
+  Future<void> Function(String password)? onDelete;
   String? lastName;
   Future<ProfileUser> Function()? onMe;
   Future<ProfileUser> Function(String name)? onUpdateName;
@@ -81,6 +84,13 @@ class FakeProfileRepository implements ProfileRepository {
     passwordCalls++;
     return onChangePassword?.call(currentPassword, newPassword) ??
         Future.value(user);
+  }
+
+  @override
+  Future<void> deleteAccount({required String password}) {
+    deleteCalls++;
+    deletedWith = password;
+    return onDelete?.call(password) ?? Future.value();
   }
 
   @override

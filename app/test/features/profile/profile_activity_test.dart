@@ -50,10 +50,7 @@ void main() {
     expect(find.text('2'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('Alertas'), findsOneWidget);
-    expect(
-      find.textContaining('la API de alertas aún no existe'),
-      findsOneWidget,
-    );
+    expect(find.text('Libros agotados que esperas'), findsOneWidget);
   });
 
   testWidgets('one failed counter never becomes a fake zero', (tester) async {

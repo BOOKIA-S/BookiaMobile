@@ -1,7 +1,9 @@
 import 'package:bookia_mobile/features/stores/domain/entities/store.dart';
+import 'package:bookia_mobile/features/stores/presentation/widgets/open_status_line.dart';
 import 'package:flutter/material.dart';
 
-/// One row of the store list: name, address and distance when known.
+/// One row of the store list: name, address, whether it is open now and
+/// the distance when known.
 class StoreTile extends StatelessWidget {
   const StoreTile({required this.store, required this.onTap, super.key});
 
@@ -17,7 +19,13 @@ class StoreTile extends StatelessWidget {
     final distance = store.distanceKm;
     return ListTile(
       title: Text(store.name),
-      subtitle: Text(store.address),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(store.address),
+          OpenStatusLine(schedule: store.schedule),
+        ],
+      ),
       trailing: distance == null ? null : Text(formatDistance(distance)),
       onTap: onTap,
     );

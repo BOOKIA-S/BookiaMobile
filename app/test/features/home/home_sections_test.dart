@@ -169,8 +169,15 @@ void main() {
         tester,
         extra: [searchCacheProvider.overrideWithValue(cache)],
       );
+      await tester.scrollUntilVisible(
+        find.text('Según tus búsquedas en este teléfono'),
+        200,
+        scrollable: _page,
+      );
       expect(find.text('Según tus búsquedas en este teléfono'), findsOneWidget);
       expect(find.text('Agotado'), findsOneWidget);
+      await tester.ensureVisible(find.text('Libro pp'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Libro pp'));
       await tester.pumpAndSettle();
       expect(router.state.uri.toString(), '/books/pp');
@@ -198,6 +205,8 @@ void main() {
         scrollable: _page,
       );
       expect(find.textContaining('Comparte tu ubicación'), findsOneWidget);
+      await tester.ensureVisible(find.text('Usar mi ubicación'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Usar mi ubicación'));
       await tester.pumpAndSettle();
       expect(find.textContaining('No pudimos obtener tu ubicación'), findsOne);

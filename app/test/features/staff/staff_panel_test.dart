@@ -111,12 +111,13 @@ void main() {
     expect(find.text('Títulos en catálogo'), findsOneWidget);
     expect(find.text('Ofertas agotadas'), findsOneWidget);
     expect(find.text('Apartado del mes'), findsOneWidget);
+    expect(find.text('Por entregar'), findsOneWidget);
     expect(find.text('Por confirmar (2)'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
-    expect(find.text('1'), findsOneWidget);
+    // One sold-out offer and one reservation ready to hand over.
+    expect(find.text('1'), findsNWidgets(2));
     expect(find.text(r'$350.00'), findsOneWidget);
     expect(find.text('Libro r1'), findsOneWidget);
-    expect(find.text('Libro r3'), findsNothing);
   });
 
   testWidgets('an admin sees every store and no catalog numbers', (
@@ -133,7 +134,11 @@ void main() {
 
     await pump(tester);
 
-    expect(find.text('Todas las librerías'), findsOneWidget);
+    expect(find.text('Administración'), findsOneWidget);
+    expect(
+      find.text('Ves las reservas de todas las librerías.'),
+      findsOneWidget,
+    );
     expect(find.text('Títulos en catálogo'), findsNothing);
     expect(find.text('Ofertas agotadas'), findsNothing);
     expect(find.text('Por confirmar (1)'), findsOneWidget);
@@ -188,7 +193,7 @@ void main() {
 
     await tester.tap(find.widgetWithText(OutlinedButton, 'Rechazar'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancelar'));
+    await tester.tap(find.text('No'));
     await tester.pumpAndSettle();
 
     verifyNever(() => staff.reject('r1'));

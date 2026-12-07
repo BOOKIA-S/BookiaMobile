@@ -5,6 +5,7 @@ class StaffProfileDto {
     required this.role,
     required this.mustChangePassword,
     this.storeId,
+    this.email = '',
   });
 
   /// Factory (PAT-05). Throws [FormatException] without a usable `user`.
@@ -13,14 +14,17 @@ class StaffProfileDto {
     if (user is! Map<String, dynamic>) {
       throw const FormatException('Invalid profile');
     }
-    final name = user['name'];
+    // The seed creates the admin without a name; the screen falls back to
+    // the e-mail instead of failing.
+    final name = user['name'] is String ? user['name'] as String : '';
     final role = user['role'];
-    if (name is! String || role is! String || role.isEmpty) {
+    if (role is! String || role.isEmpty) {
       throw const FormatException('Invalid profile');
     }
     final storeId = user['store_id'];
     return StaffProfileDto(
       name: name,
+      email: user['email'] as String? ?? '',
       role: role,
       storeId: storeId is String && storeId.isNotEmpty ? storeId : null,
       mustChangePassword: user['must_change_password'] == true,
@@ -28,6 +32,7 @@ class StaffProfileDto {
   }
 
   final String name;
+  final String email;
   final String role;
   final String? storeId;
   final bool mustChangePassword;

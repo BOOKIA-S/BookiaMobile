@@ -1,3 +1,5 @@
+import 'package:bookia_mobile/core/alerts/alerts_repository.dart';
+import 'package:bookia_mobile/core/alerts/alerts_repository_impl.dart';
 import 'package:bookia_mobile/core/favorites/favorites_repository.dart';
 import 'package:bookia_mobile/core/favorites/favorites_repository_impl.dart';
 import 'package:bookia_mobile/core/network/api_client.dart';
@@ -32,6 +34,11 @@ final dioProvider = Provider<Dio>((_) => Dio());
 /// (screen 15), so the contract lives in core (ARQ-04).
 final favoritesRepositoryProvider = Provider<FavoritesRepository>(
   (ref) => FavoritesRepositoryImpl(ref.watch(apiClientProvider)),
+);
+
+/// Stock alerts, shared by screen 07 and the profile (ARQ-04).
+final alertsRepositoryProvider = Provider<AlertsRepository>(
+  (ref) => AlertsRepositoryImpl(ref.watch(apiClientProvider)),
 );
 
 /// Singleton (PAT-04): one ApiClient (one Dio) for the whole app.

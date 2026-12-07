@@ -42,12 +42,12 @@ void main() {
       expect(find.text('3 disponibles'), findsOneWidget);
     });
 
-    testWidgets('two copies or fewer are "Últimas"', (tester) async {
+    testWidgets('two copies or fewer are "Últimos"', (tester) async {
       await badge(tester, offer(stock: 2));
-      expect(find.text('Últimas 2'), findsOneWidget);
+      expect(find.text('Últimos 2'), findsOneWidget);
 
       await badge(tester, offer(stock: 1));
-      expect(find.text('Últimas 1'), findsOneWidget);
+      expect(find.text('Último ejemplar'), findsOneWidget);
     });
 
     testWidgets('without copies the offer is "Agotado"', (tester) async {
