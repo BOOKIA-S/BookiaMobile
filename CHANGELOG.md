@@ -4,6 +4,27 @@ Todos los cambios importantes de BOOKIA Móvil se anotan aquí. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen
 [SemVer](https://semver.org/lang/es/) (docs/CONSTITUTION.md §6.5).
 
+## [1.0.1] - 2026-12-07
+
+Cierre de pendientes de la entrega final y paridad con BookiaWeb.
+
+### Agregado
+- **Panel de tienda (16, 17):** editar precio y existencias de una oferta (I4-10, #112), escanear el QR de la reserva para marcar la entrega (I4-11, #112) y sección "Por entregar" con Entregar y Cancelar (#117).
+- **Avísame cuando llegue (I3-10):** botón en libros agotados respaldado por `/api/alerts` y lista en Perfil → Alertas; la API manda el push "¡Ya llegó!" (#121).
+- **Eliminar mi cuenta:** el lector borra su cuenta desde Perfil con su contraseña (#116).
+- **Portadas y nota del librero:** portada guardada por la API con portada dibujada de respaldo (#118).
+- **Inicio con vitrinas de la web:** carrusel, "Selección del librero", recién llegados y lo más apartado (#120).
+- **Horario en vivo:** "Abierto hasta las 20:00" o "Cerrado · abre a las 9:00" en cada librería (#119).
+- **Correo de contacto oficial** en Perfil y aviso de privacidad (#124).
+
+### Cambiado
+- Identidad visual de BOOKIA: tipografías Literata y Source Sans 3, paleta de la web y barra superior espresso (#123, #125).
+- Contraste AA en textos secundarios, texto base más grande y "ejemplares" como en la web (#122).
+
+### Calidad y DevOps
+- Pruebas del panel de tienda, formulario de oferta y entrega por QR (I4-12, #114).
+- El workflow `release` se detiene si faltan los secretos `ANDROID_KEYSTORE_*` o si `API_BASE_URL` no es una URL https pública, y corre analyze y pruebas antes de compilar (#115).
+
 ## [1.0.0] - 2026-11-29
 
 Entrega final (S03 + S04). Pantallas 02, 05, 06, 08, 10, 11, 12, 13, 15 y 16.
@@ -53,5 +74,6 @@ Segunda entrega (S01 + S02). Pantallas 01, 03, 04, 07, 09 y 14.
 - commitlint y título de PR en Conventional Commits (#52).
 - `docs/QUALITY.md` con métricas y definiciones DORA, y script `commit-stats.sh`.
 
+[1.0.1]: https://github.com/BOOKIA-S/BookiaMobile/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BOOKIA-S/BookiaMobile/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/BOOKIA-S/BookiaMobile/releases/tag/v0.2.0
