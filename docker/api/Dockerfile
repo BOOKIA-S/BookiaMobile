@@ -1,4 +1,4 @@
-# BOOKIA API image (DOC-02). The source arrives from ../bookia/api as the
+# BOOKIA API image (DOC-02). The source arrives from ../BookiaAPI as the
 # additional build context "api_src" (see docker-compose.yml).
 
 FROM node:24-alpine AS deps

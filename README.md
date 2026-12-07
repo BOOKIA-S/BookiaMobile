@@ -14,11 +14,11 @@ Proyecto de equipo de la materia **Desarrollo de Aplicaciones Móviles 2**. Entr
 
 ## La API
 
-La app consume la API REST de BOOKIA (Express + MongoDB), que vive en su propio repo público: [imdestro1/bookia](https://github.com/imdestro1/bookia). No se copia aquí: se clona en `../bookia` y se levanta con Docker desde este repo.
+La app consume la API REST de BOOKIA (Express + MongoDB), que vive en su propio repo público: [BOOKIA-S/BookiaAPI](https://github.com/BOOKIA-S/BookiaAPI). No se copia aquí: se clona en `../BookiaAPI` y se levanta con Docker desde este repo.
 
 ```
 mis-proyectos/
-├── bookia/         ← API (solo se clona)
+├── BookiaAPI/      ← API (solo se clona)
 └── BookiaMobile/   ← este repo
 ```
 
@@ -41,11 +41,11 @@ Docker Desktop debe estar **abierto y en estado Running** antes de usar `docker`
 
 ### 2. Clonar los dos repositorios
 
-Las carpetas `bookia` y `BookiaMobile` deben quedar **una junto a la otra**:
+Las carpetas `BookiaAPI` y `BookiaMobile` deben quedar **una junto a la otra**:
 
 ```bash
 mkdir mis-proyectos && cd mis-proyectos
-git clone https://github.com/imdestro1/bookia.git
+git clone https://github.com/BOOKIA-S/BookiaAPI.git
 git clone https://github.com/BOOKIA-S/BookiaMobile.git
 cd BookiaMobile
 git checkout develop
@@ -83,7 +83,7 @@ Abre `.env` y llena las variables obligatorias. **Nunca subas `.env` al reposito
 | `ADMIN_PASSWORD` | Sí | Contraseña del admin, mínimo 8 caracteres |
 | `ADMIN_EMAIL` | Sí (ya viene llena) | Correo del admin; por defecto `admin@bookia.local` |
 | `JWT_EXPIRES_IN_SECONDS`, `BCRYPT_SALT_ROUNDS`, `CLIENT_URL` | No | Déjalas como vienen |
-| `BOOKIA_API_PATH` | No | Solo si el build no encuentra la carpeta `api/` de `bookia` |
+| `BOOKIA_API_PATH` | No | Solo si `BookiaAPI` no está junto a `BookiaMobile` |
 
 ```bash
 docker compose up -d          # levanta MongoDB + API
@@ -104,11 +104,24 @@ El seed crea la cuenta **admin** (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) y deja libro
 Para traer cambios nuevos de la API:
 
 ```bash
-cd ../bookia && git pull && cd ../BookiaMobile
+cd ../BookiaAPI && git pull && cd ../BookiaMobile
 docker compose up -d --build api
 ```
 
-No ejecutes `npm install` dentro de `bookia/api`: Docker instala todo.
+No ejecutes `npm install` dentro de `BookiaAPI`: Docker instala todo.
+
+#### Usar la imagen publicada (sin clonar la API)
+
+Cada release publica la imagen de la API en GitHub Container Registry: `ghcr.io/bookia-s/bookia-api:<versión>` (por ejemplo `v1.0.0`). Con ella basta Docker para probar la app, sin clonar `BookiaAPI` ni construir nada:
+
+```bash
+docker network create bookia
+docker run -d --name bookia-mongo --network bookia mongo:7
+docker run -d --name bookia-api --network bookia -p 4000:4000 -e MONGODB_URI=mongodb://bookia-mongo:27017/bookia -e JWT_SECRET=<cadena-larga-aleatoria> -e ADMIN_EMAIL=admin@bookia.local -e ADMIN_PASSWORD=<minimo-8-caracteres> ghcr.io/bookia-s/bookia-api:v1.0.0
+docker exec bookia-api npm run seed    # datos de prueba, solo la primera vez
+```
+
+Luego abre `http://localhost:4000/api/health` y corre la app como en el paso 5. Para apagar todo: `docker rm -f bookia-api bookia-mongo && docker network rm bookia`.
 
 ### 5. Correr la app
 
@@ -140,7 +153,7 @@ Las reglas de ramas, commits y Pull Requests están en [docs/GUIA_GITHUB.md](doc
 | Situación | Qué hacer |
 | --- | --- |
 | `docker: command not found` o error de conexión | Abre Docker Desktop y espera a que diga Running |
-| `/api/health` no responde | Revisa con `docker compose ps` que `mongo` y `api` estén `healthy`, y que `bookia` esté junto a `BookiaMobile` |
+| `/api/health` no responde | Revisa con `docker compose ps` que `mongo` y `api` estén `healthy`, y que `BookiaAPI` esté junto a `BookiaMobile` |
 | La app no llega a la API en el emulador | Usa `10.0.2.2`, no `localhost` |
 
 ## Documentación

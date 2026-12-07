@@ -1,6 +1,6 @@
 # BOOKIA Móvil: MongoDB + BOOKIA API as an independent service (DOC-01).
-# The API code is NOT in this repo: it is read from ../bookia/api
-# (clone of https://github.com/imdestro1/bookia next to this folder).
+# The API code is NOT in this repo: it is read from ../BookiaAPI
+# (clone of https://github.com/BOOKIA-S/BookiaAPI next to this folder).
 #
 #   docker compose up -d                            # mongo + api on :4000
 #   docker compose --profile tools run --rm seed    # load test data (first time)

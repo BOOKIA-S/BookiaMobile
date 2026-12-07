@@ -16,10 +16,10 @@ BOOKIA Móvil es una app **Flutter** (Android e iOS) hecha por un equipo de 5 es
 
 ## 2. La API de BOOKIA: un servicio aparte que solo se consume
 
-- La API **ya existe** y **no se programa en este repo**. Vive en **https://github.com/imdestro1/bookia**, en la carpeta `api/` (Express + MongoDB). El repo es público, así que cualquiera puede clonarlo.
-- Se corre como **servicio independiente en Docker**. La app Flutter solo la consume por HTTP. **Nunca copies código de la API dentro de `app/`** y no modifiques la carpeta `bookia/`.
+- La API **ya existe** y **no se programa en este repo**. Vive en **https://github.com/BOOKIA-S/BookiaAPI** (Express + MongoDB). El repo es público, así que cualquiera puede clonarlo.
+- Se corre como **servicio independiente en Docker**. La app Flutter solo la consume por HTTP. **Nunca copies código de la API dentro de `app/`** y no modifiques la carpeta `BookiaAPI/`.
 - Si una pantalla necesita un endpoint o un campo que la API no tiene, **no lo inventes**: detente y dile a tu integrante que avise a Jaime. Él cambia la API en su repo.
-- El contrato completo de la API (rutas, campos, errores) está en `bookia/api/API_CONTRACT.md`, y su resumen para la app en `docs/API_USAGE.md`.
+- El contrato completo de la API (rutas, campos, errores) está en `BookiaAPI/API_CONTRACT.md`, y su resumen para la app en `docs/API_USAGE.md`.
 
 ### Cómo levantar la API (una sola vez por computadora)
 
@@ -27,14 +27,14 @@ Las dos carpetas deben quedar **una junto a la otra**:
 
 ```
 mis-proyectos/
-├── bookia/         ← API (repo de Jaime, solo se clona y se usa)
+├── BookiaAPI/      ← API (repo de Jaime, solo se clona y se usa)
 └── BookiaMobile/   ← este repo (app Flutter, Docker, docs)
 ```
 
 ```bash
 cd mis-proyectos
-git clone https://github.com/imdestro1/bookia.git
-git clone https://github.com/imDestro1/BookiaMobile.git
+git clone https://github.com/BOOKIA-S/BookiaAPI.git
+git clone https://github.com/BOOKIA-S/BookiaMobile.git
 cd BookiaMobile
 cp .env.example .env          # en Windows PowerShell: copy .env.example .env
 # Escribe en .env un JWT_SECRET largo y un ADMIN_PASSWORD
@@ -47,8 +47,8 @@ Para comprobar que funciona, abre `http://localhost:4000/api/health` y debe resp
 - **Emulador de Android:** la app usa `http://10.0.2.2:4000/api`.
 - **Teléfono físico (misma red Wi-Fi):** la app usa `http://<IP-de-la-PC>:4000/api`.
 - La URL se pasa al correr la app: `flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000/api`.
-- No ejecutes `npm install` dentro de `bookia/api`: Docker instala todo.
-- Para traer cambios nuevos de la API: `cd ../bookia && git pull && cd ../BookiaMobile && docker compose up -d --build api`.
+- No ejecutes `npm install` dentro de `BookiaAPI`: Docker instala todo.
+- Para traer cambios nuevos de la API: `cd ../BookiaAPI && git pull && cd ../BookiaMobile && docker compose up -d --build api`.
 
 ## 3. Reglas de código (resumen de `docs/CONSTITUTION.md`)
 
