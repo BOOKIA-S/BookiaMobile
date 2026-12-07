@@ -8,4 +8,7 @@ abstract class AuthRepository {
   });
 
   Future<AuthSession> register(String name, String email, String password);
+
+  /// Asks the API to email a one-time link to set a new password.
+  Future<void> requestPasswordReset(String email);
 }

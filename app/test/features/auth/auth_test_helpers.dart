@@ -7,6 +7,10 @@ class FakeAuthRepository implements AuthRepository {
   int calls = 0;
   bool? staff;
   Future<AuthSession>? next;
+  String? resetEmail;
+
+  /// Thrown by [requestPasswordReset] when set.
+  Object? resetError;
 
   static final session = AuthSession(
     user: AuthUser(
@@ -43,5 +47,13 @@ class FakeAuthRepository implements AuthRepository {
     calls++;
     action = 'register';
     return next ?? session;
+  }
+
+  @override
+  Future<void> requestPasswordReset(String email) async {
+    calls++;
+    action = 'forgot-password';
+    resetEmail = email;
+    if (resetError case final Object error) throw error;
   }
 }

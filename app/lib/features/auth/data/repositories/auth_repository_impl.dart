@@ -24,6 +24,11 @@ class AuthRepositoryImpl implements AuthRepository {
     String password,
   ) async => _session(await remote.register(name, email, password));
 
+  @override
+  Future<void> requestPasswordReset(String email) async {
+    await remote.forgotPassword(email);
+  }
+
   static AuthSession _session(Map<String, dynamic> json) {
     try {
       return AuthSessionDto.fromJson(json).toDomain();

@@ -36,4 +36,9 @@ class AuthRemoteDataSource {
       'client': 'mobile',
     },
   );
+
+  /// Always 202 with a generic message: it never says whether the email has
+  /// an account. The email links to the web to set the new password.
+  Future<Map<String, dynamic>> forgotPassword(String email) =>
+      post('/auth/forgot-password', body: {'email': email});
 }

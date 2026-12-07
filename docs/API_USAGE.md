@@ -100,6 +100,7 @@ Sesión en la app (API-01): `login` y `register` se mandan con `client: "mobile"
 | `GET /auth/me` | 01, 15 | `{ user }` o 401 |
 | `PATCH /auth/me` `{ name }` | 15 | Cambia solo el nombre |
 | `PATCH /auth/password` `{ current_password, new_password }` | 15 | 8–200 caracteres |
+| `POST /auth/forgot-password` `{ email }` | 14 | 202 con el mismo mensaje exista o no la cuenta. El correo trae un enlace a la web (`/restablecer-contrasena`, 30 min, un solo uso); la app no usa `POST /auth/reset-password`. 429 tras 5 pedidos en 15 min |
 
 `user` = `{ _id, email, name, role, store_id, must_change_password, created_at }`.
 
