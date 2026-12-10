@@ -136,7 +136,7 @@ jobs:
             flutter pub deps --style=compact
           } > "../dist/dependencias-$TAG.txt"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: apk
           path: dist/
